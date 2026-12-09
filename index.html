@@ -1093,6 +1093,20 @@ html:not([data-view="home"]) .nhint{display:none}
 .rvw-m::after{content:"리뷰 열기 →"; font-size:11.5px; color:var(--sblue)}
 .rvw-date{font-size:10.5px; color:var(--sfaint)}
 .rvw-date::before{content:"·"; margin:0 6px; color:var(--sline-2)}
+@media(min-width:1200px) and (min-height:640px){
+  #vSiteAnalysis.is-on{display:flex; flex-direction:column; min-height:100%; padding-bottom:26px}
+  #vSiteAnalysis .rvl{flex:1 0 auto; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(170px,1fr)}
+  #vSiteAnalysis .rvw{grid-template-columns:42% minmax(0,1fr); grid-template-rows:minmax(0,1fr)}
+  /* height:0 + min-height:100% — img 의 height 속성이 행 높이를 밀어 올리지 않게 */
+  #vSiteAnalysis .rvw-thumb{height:0; min-height:100%}
+  #vSiteAnalysis .rvw-body{align-self:center}
+}
+@media(min-width:1500px) and (min-height:640px){
+  #vSiteAnalysis .rvw-body{padding:16px 22px}
+  #vSiteAnalysis .rvw-t{font-size:17px}
+  #vSiteAnalysis .rvw-g{font-size:12px}
+  #vSiteAnalysis .rvw-d{font-size:13px}
+}
 
 /* 플레이 이력 — Steam 라이브러리 한 줄(제목 … 기록)의 리듬 */
 .prow{display:flex; align-items:baseline; gap:10px; padding:9px 6px; margin:0 -6px; border-radius:3px;

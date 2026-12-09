@@ -623,6 +623,12 @@ html:not([data-view="home"]) .nhint{display:none}
 .sc-card:not([data-pos="0"]) .sc-np{display:none}
 .vbadge{position:absolute; top:8px; left:8px; z-index:2; padding:3px 7px; border-radius:4px; pointer-events:none;
   background:#f5c84b; color:#12181f; font-size:11px; font-weight:700; line-height:1.3; white-space:nowrap}
+/* .sc-card 는 overflow:hidden 이라 라벨은 카드의 뒤 형제여야 한다. margin-top 은 라벨 자리다(.sc 가 넘침을 자른다). */
+.sc-stage{margin-top:24px}
+.sc-yt{top:auto; bottom:calc(100% + 2px); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:5px;
+  opacity:0; visibility:hidden; transition:opacity .25s, visibility .25s}
+.sc-yt svg{width:17px; height:12px; flex:none}
+.sc-card[data-id="foxforest"][data-pos="0"] ~ .sc-yt{opacity:1; visibility:visible; transition-delay:.6s}
 .sc-hint{margin-left:auto; flex:none; font-size:10.5px; color:var(--sfaint); white-space:nowrap}
 
 /* 구획 접기 — grid-template-rows 1fr↔0fr 이 높이를 모르고도 부드럽게 접는다.
@@ -2264,7 +2270,7 @@ a.pv-l:hover{color:var(--sblue)}
               </article>
               <article class="sc-card" data-id="foxforest" data-cat="build" data-kind="제작"
                 data-title="동양풍 공포를 시스템화하다" data-project="통합 리드 기획 · [졸업전시회] 여우숲">
-                <a href="#"><img src="assets/img/foxforest/echo.jpg" alt="여우숲 — 아홉 꼬리 구미호 원화" loading="lazy" decoding="async"><span class="vbadge">조회수 1K달성</span></a>
+                <a href="#"><img src="assets/img/foxforest/echo.jpg" alt="여우숲 — 아홉 꼬리 구미호 원화" loading="lazy" decoding="async"></a>
               </article>
               <article class="sc-card" data-id="hzd-quest" data-cat="rev" data-kind="역기획서" data-game="호라이즌: 제로 던"
                 data-title="오픈월드 속 던전 - 퀘스트 데이터" data-project="퀘스트 역기획 · 가마솥 SIGMA">
@@ -2290,6 +2296,7 @@ a.pv-l:hover{color:var(--sblue)}
                 data-title="“누가 크림슨 발록을 소환했는가”" data-project="소셜 추리 룰 기획 · [MSW] 누크발">
                 <a href="#"><img src="assets/img/crimson-balrog/carousel.jpg" alt="누크발 — 소환진 위로 강림한 크림슨 발록" loading="lazy" decoding="async"></a>
               </article>
+              <span class="vbadge sc-yt"><svg viewBox="0 0 24 17" role="img" aria-label="유튜브"><rect width="24" height="17" rx="4" fill="#f00"/><path d="M9.6 4.6v7.8l6.6-3.9z" fill="#fff"/></svg>조회수 1K달성</span>
               <button class="sc-arw sc-arw--prev" type="button" id="scPrev" aria-label="이전 프로젝트">&lsaquo;</button>
               <button class="sc-arw sc-arw--next" type="button" id="scNext" aria-label="다음 프로젝트">&rsaquo;</button>
             </div>

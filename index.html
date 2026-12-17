@@ -1101,6 +1101,10 @@ html:not([data-view="home"]) .nhint{display:none}
 .rvw-m::after{content:"리뷰 열기 →"; font-size:11.5px; color:var(--sblue)}
 .rvw-date{font-size:10.5px; color:var(--sfaint)}
 .rvw-date::before{content:"·"; margin:0 6px; color:var(--sline-2)}
+.rvl .rvw--hot{border-color:color-mix(in srgb, var(--sred-gl) 50%, transparent)}
+.rvw-hot{display:flex; align-items:center; gap:7px; margin-bottom:6px; font-size:12px; color:var(--sred-gl)}
+.rvw-hot b{font-weight:700}
+.sit .tsub--hot{font-size:10.5px; font-weight:700; color:var(--sred-gl)}
 @media(min-width:1200px) and (min-height:640px){
   #vSiteAnalysis.is-on{display:flex; flex-direction:column; min-height:100%; padding-bottom:26px}
   #vSiteAnalysis .rvl{flex:1 0 auto; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(170px,1fr)}
@@ -2153,7 +2157,10 @@ a.pv-l:hover{color:var(--sblue)}
         <!-- ★ 지시 6 — 33원정대만 후크를 남기고 나머지 셋은 게임명만 둔다(사용자가 뒤에 직접 붙인다). -->
         <div class="sgrp" data-grp id="sGrpReview">
           <button class="sgf" type="button" aria-expanded="true" aria-label="리뷰 : 기획 관점에서 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
-          <a class="sgl" href="#" data-view="cat-review"><span class="sgt">리뷰 : 기획 관점에서 (6)</span></a></div>
+          <a class="sgl" href="#" data-view="cat-review"><span class="sgt">리뷰 : 기획 관점에서 (7)</span></a></div>
+        <a class="sit" href="#" data-id="rv-fabledom" data-tags="review" style="--ac:var(--c-review)" title="페이블덤 | 조회수 5.6K, 댓글 110">
+          <span class="sic"><img src="assets/img/reviews/fabledom.jpg" alt="" style="--iop:40%"></span>
+          <span class="t">페이블덤 <span class="badge-hot">HOT</span> <span class="tsub tsub--hot">| 조회수 5.6K</span></span><i class="sdot"></i><span class="stag">리뷰</span></a>
         <a class="sit" href="#" data-id="rv-cataclismo" data-tags="review" style="--ac:var(--c-review)" title="카타클리스모 | 조회수 1.5K, 댓글 1.2K">
           <span class="sic"><img src="assets/img/reviews/cataclismo.jpg" alt="" style="--iop:40%"></span>
           <span class="t">카타클리스모 <span class="tsub">| 조회수 1.5K, 댓글 1.2K</span></span><i class="sdot"></i><span class="stag">리뷰</span></a>
@@ -2185,7 +2192,7 @@ a.pv-l:hover{color:var(--sblue)}
 
         <!-- ① 새로운 업데이트 -->
         <section class="sect">
-          <div class="rowh"><h2>새로운 업데이트</h2><span class="c">7</span></div>
+          <div class="rowh"><h2>새로운 업데이트</h2><span class="c">8</span></div>
           <!-- ★ 여덟 장 전부 <a> 다. data-view 가 있는 여섯 장은 위임 클릭 핸들러가 상세로 보내고,
                최종 서면 포폴은 data-doc 으로 문서 팝업, 링크드인만 href 로 새 탭에 나간다. -->
           <div class="ncar" id="ncar">
@@ -2197,6 +2204,14 @@ a.pv-l:hover{color:var(--sblue)}
                 <span class="kd">[최종 서면 포폴] <span class="badge-new">NEW</span> <em>2026.12.04</em></span>
                 <b>배현의 생각, 경험 전부 담았습니다.</b>
                 <p>분야별 기획 철학, 재미 철학, 일, AI까지</p>
+              </span>
+            </a>
+            <a class="ncard ncard--go" href="#" data-view="rv-fabledom" style="--ac:var(--c-review)">
+              <img src="assets/img/reviews/fabledom.jpg" alt="페이블덤 — 항구 마을 위를 나는 붉은 드래곤" loading="lazy" decoding="async">
+              <span class="tx">
+                <span class="kd">페이블덤 <span class="badge-hot">HOT</span> <em>2026.11.16</em></span>
+                <b>드래곤도 나타나는 판타지 왕국 경영 시뮬레이션</b>
+                <p>STOVE 크루 리뷰 · <b style="font-size:inherit;color:var(--sred-gl)">조회수 5.6K</b></p>
               </span>
             </a>
             <a class="ncard ncard--go" href="#" data-view="site-resume" data-spot="1" style="--ac:var(--c-build)">
@@ -3585,6 +3600,19 @@ a.pv-l:hover{color:var(--sblue)}
         시나리오의 설계 의도까지 역추적한 리뷰.</p>
         <div class="rvl">
 <!-- ADMIN:REVIEWS START -->
+    <a class="rvw rvw--hot" href="https://page.onstove.com/quarter/kr/view/14634573" target="_blank" rel="noopener">
+      <img class="rvw-thumb" src="assets/img/reviews/fabledom.jpg" alt="페이블덤 리뷰 대표 이미지 — 항구 마을 위를 나는 붉은 드래곤" loading="lazy" width="800" height="600">
+      <span class="rvw-body">
+      <span class="rvw-hot"><span class="badge-hot">HOT</span><b>조회수 5.6K</b></span>
+      <b class="rvw-t">드래곤도 나타나는 판타지 왕국 경영 시뮬레이션 게임</b>
+      <span class="rvw-g">페이블덤</span>
+      <p class="rvw-d">벌목꾼 쉼터에 일꾼을 앉히고도 벨 나무가 남았는지는 보지 않았고, 겨울 농장에도 일꾼을 그대로 둔
+      경험에서, 일터 배치는 ‘사람이 있는가’가 아니라 ‘일거리가 남았는가’로 점검해야 한다는 팁을 정리한
+      리뷰. 약 4시간, 9년 차 겨울까지 플레이.</p>
+      <span class="rvw-m">스토브에서 읽기 ↗</span>
+      <span class="rvw-date">2026.11</span>
+      </span>
+    </a>
     <a class="rvw" href="https://page.onstove.com/quarter/kr/view/13804446?boardKey=134147" target="_blank" rel="noopener">
       <img class="rvw-thumb" src="assets/img/reviews/exp33.jpg" alt="33 원정대 리뷰 대표 이미지 — 턴제 RPG 게임이라며…" loading="lazy" width="800" height="600">
       <span class="rvw-body">
@@ -4045,6 +4073,14 @@ document.getElementById('copyMail').addEventListener('click', function(){
    URL·썸네일·발췌는 전부 sections.html 의 `.rvw` 카드에서 옮겨 온 실제 값이다.
    hook = 사이드바 표기(게임명: 후크). */
 var REVIEWS = {
+  'rv-fabledom': {
+    game:'페이블덤', hook:'페이블덤: 일꾼이 있어도 벨 나무가 없다', play:'약 4시간 · 9년 차 겨울',
+    title:'드래곤도 나타나는 판타지 왕국 경영 시뮬레이션 게임', img:'fabledom.jpg', date:'2026.11',
+    url:'https://page.onstove.com/quarter/kr/view/14634573',
+    genre:'판타지 왕국 경영 시뮬레이션 · 도시 운영',
+    fun:'동화 같은 왕국을 키우며 일터마다 사람을 배치하고, 계절에 맞춰 일꾼을 돌려 쓰는 맛',
+    desc:'벌목꾼 쉼터에 일꾼을 앉히고도 벨 나무가 남았는지는 보지 않았고, 겨울 농장에도 일꾼을 그대로 둔 경험에서, 일터 배치는 ‘사람이 있는가’가 아니라 ‘일거리가 남았는가’로 점검해야 한다는 팁을 정리한 리뷰.'
+  },
 /* ★ genre/fun 은 **그 게임 자체**를 설명하는 칸이다(내 리뷰가 아니라).
      내 리뷰가 무엇을 다뤘는지는 desc 가 맡는다 — 둘을 섞지 말 것. */
   'rv-exp33': {
@@ -4945,6 +4981,7 @@ var COVERS = {
   'ymir-system':      {s:'assets/img/ymir-system/cover.jpg',          p:'50% 50%'},
   'hesti-character':  {s:'assets/img/hesti-character/carousel.jpg',   p:'50% 50%'},
   'nidalee-character':{s:'assets/img/nidalee-character/carousel.jpg', p:'50% 50%'},
+  'rv-fabledom':      {s:'assets/img/reviews/fabledom.jpg',   fit:1},
   'rv-exp33':         {s:'assets/img/reviews/exp33.jpg',      fit:1},
   'rv-detroit':       {s:'assets/img/reviews/detroit.jpg',    fit:1},
   'rv-cataclismo':    {s:'assets/img/reviews/cataclismo.jpg', fit:1},

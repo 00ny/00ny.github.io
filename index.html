@@ -84,6 +84,15 @@ button{font:inherit; color:inherit; background:none; border:none; cursor:pointer
 input,textarea{font:inherit; color:inherit}
 :focus-visible{outline:2px solid var(--sblue); outline-offset:2px; border-radius:3px}
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+/* 본문 건너뛰기 — 포커스를 받을 때만 내려온다 */
+.skip{
+  position:fixed; left:12px; top:-52px; z-index:999; padding:8px 14px;
+  background:var(--spanel-2); color:#fff; border:1px solid var(--sblue);
+  border-radius:6px; font-size:13px; transition:top .15s;
+}
+.skip:focus{top:10px}
+/* ★ tabindex="-1" 착지점은 링을 그리지 않는다 — 본문 전체에 2px 테두리가 둘린다 */
+.main:focus,.main:focus-visible{outline:none}
 
 /* ══════════ 앱 셸 ══════════════════════════════════════════ */
 .app{height:100dvh; display:flex; flex-direction:column; overflow:hidden}
@@ -213,6 +222,8 @@ html:not([data-view="home"]) .nhint{display:none}
 }
 .sfind-in::placeholder{color:var(--sfaint)}
 .sfind-in:focus{border-color:var(--sblue-d); outline:none; background:rgba(0,0,0,.42)}
+/* ★ 위 :focus 가 outline:none 으로 전역 링을 지운다 — 키보드용 링을 뒤에서 되돌린다(순서로 이김) */
+.sfind-in:focus-visible{outline:2px solid var(--sblue); outline-offset:1px}
 .sfilt{
   flex:none; width:30px; height:30px; border:1px solid var(--sline); border-radius:5px;
   color:var(--sdim); display:inline-flex; align-items:center; justify-content:center;
@@ -290,12 +301,12 @@ html:not([data-view="home"]) .nhint{display:none}
    원은 태그와 분리된 요소라 색이 currentColor 를 따라오지 않는다 — 두 규칙을 같이 고칠 것.
    hover·선택에서는 원래 색으로 완전히 되살아난다(:not(:hover) 로 걸어 복원값 이중관리를 피한다). */
 .sit.is-dupe{opacity:.33}
-.sit.is-dupe:hover,.sit.is-dupe[aria-current="page"]{opacity:1}
-.sit.is-dupe:not(:hover):not([aria-current="page"]) .stag{
+.sit.is-dupe:hover,.sit.is-dupe:focus-visible,.sit.is-dupe[aria-current="page"]{opacity:1}
+.sit.is-dupe:not(:hover):not(:focus-visible):not([aria-current="page"]) .stag{
   color:var(--sdim); background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.13);
 }
-.sit.is-dupe:not(:hover):not([aria-current="page"]) .sdot--live,
-.sit.is-dupe:not(:hover):not([aria-current="page"]) .sdot--end{
+.sit.is-dupe:not(:hover):not(:focus-visible):not([aria-current="page"]) .sdot--live,
+.sit.is-dupe:not(:hover):not(:focus-visible):not([aria-current="page"]) .sdot--end{
   background:rgba(255,255,255,.16); box-shadow:none;
 }
 /* 캡슐 아이콘 — 새 파일을 만들지 않고 기존 자산을 CSS 로만 잘라 쓴다.
@@ -315,7 +326,9 @@ html:not([data-view="home"]) .nhint{display:none}
 /* 제목 뒤에 붙는 수치(조회수·댓글). 한 줄(RULE 1) 안에 넣으려고 본문보다 작게 쓴다 —
    본문 크기로 두면 42px 태그 축은 지켜지지만 제목이 말줄임된다(실측 210 > 183px). */
 .sit .tsub{font-size:10px; font-weight:400; letter-spacing:0; color:var(--sfaint)}
-.sit:hover .tsub,.sit[aria-current="page"] .tsub{color:rgba(255,255,255,.6)}
+.sit:hover .tsub{color:rgba(255,255,255,.6)}
+/* ★ 선택 행은 하늘색 바탕이라 .6 이면 2.75:1 — 흰색이어야 AA 를 넘긴다(순서로 hover 를 이긴다) */
+.sit[aria-current="page"] .tsub{color:#fff}
 /* ★ RULE 5 — 사이드바 태그는 글자 수와 무관하게 **모두 같은 상자**다.
    2~3자가 전부 42×18px 안에 가운데로 들어간다. min-width 를 지우면 '레벨'과 '캐릭터'가
    서로 다른 폭이 되어 우측 정렬 축이 무너진다. 상태 원은 이 상자 밖 별도 요소(.sdot)라
@@ -335,7 +348,8 @@ html:not([data-view="home"]) .nhint{display:none}
 .sdot{flex:none; width:6px; height:6px; border-radius:50%; margin-right:-3px; background:transparent}
 .sdot--live{background:var(--c-build); box-shadow:0 0 4px color-mix(in srgb, var(--c-build) 60%, transparent)}
 .sdot--end{background:rgba(255,255,255,.26)}
-.sit[aria-current="page"] .stag{color:#fff; background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.34)}
+/* ★ 흰 바탕을 겹치면 흰 글자가 3.36:1 로 떨어진다 — 선택 행의 태그는 어둡게 깔아야 한다 */
+.sit[aria-current="page"] .stag{color:#fff; background:rgba(0,0,0,.22); border-color:rgba(255,255,255,.34)}
 .sit:hover{background:rgba(255,255,255,.06); color:#fff}
 .sit[aria-current="page"]{background:var(--sblue-d); color:#fff}
 .sit.is-off{display:none}
@@ -1573,6 +1587,7 @@ a.pv-l:hover{color:var(--sblue)}
   padding:9px 11px; font-size:13px; color:var(--stext); resize:vertical;
 }
 .fld input:focus,.fld textarea:focus{border-color:var(--sblue-d); outline:none; background:rgba(0,0,0,.44)}
+.fld input:focus-visible,.fld textarea:focus-visible{outline:2px solid var(--sblue); outline-offset:1px}
 .fld textarea{min-height:104px; line-height:1.7}
 .modal-f{display:flex; align-items:center; gap:12px; margin-top:14px}
 .modal-f .note{font-size:11px; color:var(--sfaint); line-height:1.5}
@@ -1847,10 +1862,14 @@ a.pv-l:hover{color:var(--sblue)}
   .sbar{
     /* 288px — 270 이면 RULE 5 의 48px 태그 두 개가 들어간 뒤 가장 긴 제목이 5px 잘린다(실측). */
     position:fixed; left:0; top:calc(var(--tbar) + var(--nbar)); bottom:26px; width:288px; z-index:80;
-    transform:translateX(-102%); transition:transform .26s cubic-bezier(.2,.8,.2,1);
+    transform:translateX(-102%);
+    /* ★ visibility 를 빼면 화면 밖 항목 41개가 Tab 순서에 그대로 남는다.
+       transition 끝에 숨겨야 슬라이드가 끊기지 않는다(닫힐 때만 지연). */
+    visibility:hidden;
+    transition:transform .26s cubic-bezier(.2,.8,.2,1), visibility 0s linear .26s;
     box-shadow:14px 0 40px rgba(0,0,0,.5);
   }
-  .sbar.is-open{transform:translateX(0)}
+  .sbar.is-open{transform:translateX(0); visibility:visible; transition-delay:0s}
   .view{padding:16px 14px 34px}
   .dact{flex-direction:column; align-items:stretch; gap:13px}
   .dgo{align-self:flex-start}
@@ -1974,6 +1993,8 @@ a.pv-l:hover{color:var(--sblue)}
 </style>
 </head>
 <body>
+<!-- ★ href 는 '#main' 이지만 기본 동작을 막는다 — 해시가 바뀌면 popstate 가 홈으로 튕긴다 -->
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <!-- ═══════════ 아이콘 원본 — 전부 이 파일에서 직접 그렸다 ═══════════ -->
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -2048,7 +2069,7 @@ a.pv-l:hover{color:var(--sblue)}
 
   <!-- ── 최상단 바 ─────────────────────────────────────── -->
   <header class="tbar">
-    <a class="brand" href="#" data-view="home">
+    <a class="brand" href="#home" data-view="home">
       <svg class="bmark" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-claude"/></svg>
       <b>hyun <i>&times;</i> claude</b>
     </a>
@@ -2058,22 +2079,24 @@ a.pv-l:hover{color:var(--sblue)}
          '블로그'는 외부 링크, 마지막 '링크'만 드롭다운을 편다(Steam 의 '지원'과 같은 자리).
          ★ 이력서 항목은 두지 않는다 — 이력서 진입점은 내비 탭 '배현' 하나뿐이다(사용자 지시). -->
     <nav class="tmenus" aria-label="메뉴">
-      <a class="tmenu" href="#" data-view="onepluone">제작</a>
-      <a class="tmenu" href="#" data-view="hzd-quest">역기획서</a>
+      <a class="tmenu" href="#onepluone" data-view="onepluone">제작</a>
+      <a class="tmenu" href="#hzd-quest" data-view="hzd-quest">역기획서</a>
       <a class="tmenu" href="https://blog.naver.com/cl0udwoon" target="_blank" rel="noopener">블로그</a>
-      <button class="tmenu" type="button" id="mIndex" aria-expanded="false" aria-haspopup="true" aria-controls="ddIndex">
+      <button class="tmenu" type="button" id="mIndex" aria-expanded="false" aria-controls="ddIndex">
         링크 <span class="car">▼</span>
       </button>
     </nav>
-    <div class="dd" id="ddIndex" role="menu" aria-labelledby="mIndex">
-      <a role="menuitem" href="https://buly.kr/3NK26CP" target="_blank" rel="noopener"><span class="k">NOTE</span>노션 · 대학생활 전체</a>
-      <a role="menuitem" href="https://www.youtube.com/@endfield_univ" target="_blank" rel="noopener"><span class="k">TUBE</span>유튜브 채널</a>
-      <a role="menuitem" href="https://github.com/00ny/00ny.github.io/commits/main" target="_blank" rel="noopener"><span class="k">GIT</span>GitHub 히스토리</a>
+    <!-- ★ role="menu"/"menuitem" 을 쓰지 않는다 — 그 역할은 화살표 이동을 약속하는데 구현은 Tab 뿐이다 -->
+    <div class="dd" id="ddIndex" aria-labelledby="mIndex">
+      <a href="https://buly.kr/3NK26CP" target="_blank" rel="noopener"><span class="k">NOTE</span>노션 · 대학생활 전체</a>
+      <a href="https://www.youtube.com/@endfield_univ" target="_blank" rel="noopener"><span class="k">TUBE</span>유튜브 채널</a>
+      <a href="https://github.com/00ny/00ny.github.io/commits/main" target="_blank" rel="noopener"><span class="k">GIT</span>GitHub 히스토리</a>
     </div>
 
     <span class="sp"></span>
 
-    <button class="tico" type="button" data-noop="소리 설정은 이 사이트에는 없습니다." aria-label="소리(장식)"><svg aria-hidden="true"><use href="#i-vol"/></svg></button>
+    <!-- ★ 장식 버튼 5개는 Tab 순서에서 뺀다(tabindex="-1") — 눌렀을 때의 토스트는 그대로 동작한다 -->
+    <button class="tico" type="button" tabindex="-1" aria-hidden="true" data-noop="소리 설정은 이 사이트에는 없습니다." aria-label="소리(장식)"><svg aria-hidden="true"><use href="#i-vol"/></svg></button>
 
     <button class="tico" type="button" id="mNote" aria-expanded="false" aria-haspopup="true" aria-controls="ddNote" aria-label="업데이트 노트"><svg aria-hidden="true"><use href="#i-bell"/></svg></button>
     <div class="dd dd--note" id="ddNote" role="dialog" aria-label="업데이트 노트">
@@ -2087,25 +2110,25 @@ a.pv-l:hover{color:var(--sblue)}
     <button class="tico tico--q" type="button" id="mGuest" aria-haspopup="dialog" aria-label="방명록">?</button>
 
     <!-- ★ 계정 — 메일 복사는 이 메뉴에만 둔다(링크▼ 에도 두면 복사 경로가 둘이 된다). -->
-    <button class="tacct" type="button" id="mAcct" aria-expanded="false" aria-haspopup="true" aria-controls="ddAcct">
+    <button class="tacct" type="button" id="mAcct" aria-expanded="false" aria-controls="ddAcct">
       <span class="phcrop tacct-ph"><img src="assets/img/profile/bae-kids.jpg" alt=""></span>
       <b>배현</b><span class="car">▼</span>
     </button>
-    <div class="dd dd--acct" id="ddAcct" role="menu" aria-labelledby="mAcct">
+    <div class="dd dd--acct" id="ddAcct" aria-labelledby="mAcct">
       <p class="acct-hd">
         <span class="phcrop"><img src="assets/img/profile/bae-kids.jpg" alt=""></span>
         <span><b>배현</b><em>온라인 · 신입 게임기획자</em></span>
       </p>
       <hr>
-      <button role="menuitem" type="button" id="copyMail"><span class="k">MAIL</span>메일 주소 복사</button>
-      <button role="menuitem" type="button" data-noop="로그아웃은 없습니다 — 이 포트폴리오는 항상 온라인입니다."><span class="k">OUT</span>로그아웃</button>
+      <button type="button" id="copyMail"><span class="k">MAIL</span>메일 주소 복사</button>
+      <button type="button" data-noop="로그아웃은 없습니다 — 이 포트폴리오는 항상 온라인입니다."><span class="k">OUT</span>로그아웃</button>
     </div>
 
-    <span class="twin">
-      <button class="tico" type="button" data-noop="큰 화면 모드는 이 사이트에는 없습니다." aria-label="큰 화면(장식)"><svg aria-hidden="true"><use href="#i-mon"/></svg></button>
-      <button class="tico" type="button" data-noop="최소화는 이 사이트에는 없습니다." aria-label="최소화(장식)"><svg aria-hidden="true"><use href="#i-min"/></svg></button>
-      <button class="tico" type="button" data-noop="최대화는 이 사이트에는 없습니다." aria-label="최대화(장식)"><svg aria-hidden="true"><use href="#i-max"/></svg></button>
-      <button class="tico" type="button" data-noop="이 창은 닫을 수 없습니다 — 아직 볼 게 남아 있거든요." aria-label="닫기(장식)"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <span class="twin" aria-hidden="true">
+      <button class="tico" type="button" tabindex="-1" data-noop="큰 화면 모드는 이 사이트에는 없습니다." aria-label="큰 화면(장식)"><svg aria-hidden="true"><use href="#i-mon"/></svg></button>
+      <button class="tico" type="button" tabindex="-1" data-noop="최소화는 이 사이트에는 없습니다." aria-label="최소화(장식)"><svg aria-hidden="true"><use href="#i-min"/></svg></button>
+      <button class="tico" type="button" tabindex="-1" data-noop="최대화는 이 사이트에는 없습니다." aria-label="최대화(장식)"><svg aria-hidden="true"><use href="#i-max"/></svg></button>
+      <button class="tico" type="button" tabindex="-1" data-noop="이 창은 닫을 수 없습니다 — 아직 볼 게 남아 있거든요." aria-label="닫기(장식)"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </span>
   </header>
 
@@ -2114,11 +2137,11 @@ a.pv-l:hover{color:var(--sblue)}
     <button class="nburger" type="button" id="burger" aria-expanded="false" aria-controls="sbar" aria-label="목록 열기"><svg aria-hidden="true"><use href="#i-bar"/></svg></button>
     <button class="nback" type="button" id="navBack" aria-label="뒤로">&#8592;</button>
     <button class="nback" type="button" id="navFwd" aria-label="앞으로">&#8594;</button>
-    <a class="ntab" href="#" data-view="home" aria-current="page">라이브러리</a>
-    <a class="ntab" href="#" data-view="site-resume">배현</a>
-    <a class="ntab" href="#" data-view="site-youtube">유튜브</a>
-    <a class="ntab" href="#" data-view="site-analysis">게임 리뷰</a>
-    <a class="ntab" href="#" data-view="site-play">PLAY</a>
+    <a class="ntab" href="#home" data-view="home" aria-current="page">라이브러리</a>
+    <a class="ntab" href="#site-resume" data-view="site-resume">배현</a>
+    <a class="ntab" href="#site-youtube" data-view="site-youtube">유튜브</a>
+    <a class="ntab" href="#site-analysis" data-view="site-analysis">게임 리뷰</a>
+    <a class="ntab" href="#site-play" data-view="site-play">PLAY</a>
     <span class="sp"></span>
     <p class="nhint">카드를 누르면 상세가 열립니다 · <b>←</b> <b>→</b> 이동</p>
   </nav>
@@ -2176,14 +2199,14 @@ a.pv-l:hover{color:var(--sblue)}
              .sgrp 는 이제 div 다(버튼 안에 버튼을 넣을 수 없다). aria-expanded 는 .sgf 가 쥔다. -->
         <div class="sgrp" data-grp data-fav id="sFavH">
           <button class="sgf" type="button" aria-expanded="true" aria-label="대표 포트폴리오 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
-          <a class="sgl" href="#" data-view="cat-fav"><span class="sgt">대표 포트폴리오 (3)</span></a></div>
-        <a class="sit" href="#" data-id="onepluone" data-tags="make msw live" style="--ac:var(--c-build)">
+          <a class="sgl" href="#cat-fav" data-view="cat-fav"><span class="sgt">대표 포트폴리오 (3)</span></a></div>
+        <a class="sit" href="#onepluone" data-id="onepluone" data-tags="make msw live" style="--ac:var(--c-build)">
           <span class="sic"><img src="assets/img/onepluone/thumb.jpg" alt=""></span>
           <span class="t">원쁠원</span><i class="sdot sdot--live"></i><span class="stag">제작</span></a>
-        <a class="sit" href="#" data-id="foxforest" data-tags="make unity end" style="--ac:var(--c-build)">
+        <a class="sit" href="#foxforest" data-id="foxforest" data-tags="make unity end" style="--ac:var(--c-build)">
           <span class="sic"><img src="assets/img/foxforest/thumb.jpg" alt=""></span>
           <span class="t">여우숲</span><i class="sdot sdot--end"></i><span class="stag">제작</span></a>
-        <a class="sit" href="#" data-id="hzd-quest" data-tags="rev figma" style="--ac:var(--c-rev)">
+        <a class="sit" href="#hzd-quest" data-id="hzd-quest" data-tags="rev figma" style="--ac:var(--c-rev)">
           <span class="sic"><img src="assets/img/hzd-quest/01.webp" alt="" style="--iop:46%"></span>
           <span class="t">호라이즌: 제로 던</span><i class="sdot"></i><span class="stag">퀘스트</span></a>
         <!-- ★ 즐겨찾기 구역의 끝을 잡아 두는 말뚝. 비었을 때만 보이지만 **항상 DOM 에 있어야** 한다 —
@@ -2192,14 +2215,14 @@ a.pv-l:hover{color:var(--sblue)}
 
         <div class="sgrp" data-grp id="sGrpRev">
           <button class="sgf" type="button" aria-expanded="true" aria-label="역기획서 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
-          <a class="sgl" href="#" data-view="cat-rev"><span class="sgt">역기획서 (3)</span></a></div>
-        <a class="sit is-dupe" href="#" data-id="hzd-quest" data-tags="rev figma" style="--ac:var(--c-rev)">
+          <a class="sgl" href="#cat-rev" data-view="cat-rev"><span class="sgt">역기획서 (3)</span></a></div>
+        <a class="sit is-dupe" href="#hzd-quest" data-id="hzd-quest" data-tags="rev figma" style="--ac:var(--c-rev)">
           <span class="sic"><img src="assets/img/hzd-quest/01.webp" alt="" style="--iop:46%"></span>
           <span class="t">호라이즌: 제로 던</span><i class="sdot"></i><span class="stag">퀘스트</span></a>
-        <a class="sit" href="#" data-id="endfield-level" data-tags="rev figma" style="--ac:var(--c-rev)">
+        <a class="sit" href="#endfield-level" data-id="endfield-level" data-tags="rev figma" style="--ac:var(--c-rev)">
           <span class="sic"><img src="assets/img/endfield-level/01.webp" alt="" style="--iop:44%"></span>
           <span class="t">명일방주: 엔드필드</span><i class="sdot"></i><span class="stag">레벨</span></a>
-        <a class="sit" href="#" data-id="ymir-system" data-tags="rev" style="--ac:var(--c-rev)">
+        <a class="sit" href="#ymir-system" data-id="ymir-system" data-tags="rev" style="--ac:var(--c-rev)">
           <span class="sic"><img src="assets/img/ymir-system/cover.jpg" alt="" style="--iop:46%"></span>
           <span class="t">레전드 오브 이미르</span><i class="sdot"></i><span class="stag">시스템</span></a>
 
@@ -2207,53 +2230,53 @@ a.pv-l:hover{color:var(--sblue)}
              확인할 것 — 드래그 구역 판정이 '즐겨찾기 머리 ~ 다음 .sgrp' 위치로만 돈다. -->
         <div class="sgrp" data-grp id="sGrpMake">
           <button class="sgf" type="button" aria-expanded="true" aria-label="제작 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
-          <a class="sgl" href="#" data-view="cat-make"><span class="sgt">제작 (4)</span></a></div>
-        <a class="sit" href="#" data-id="unreal-level" data-tags="make ue5" style="--ac:var(--c-build)">
+          <a class="sgl" href="#cat-make" data-view="cat-make"><span class="sgt">제작 (4)</span></a></div>
+        <a class="sit" href="#unreal-level" data-id="unreal-level" data-tags="make ue5" style="--ac:var(--c-build)">
           <span class="sic"><img src="assets/img/unreal-level/echo.jpg" alt="" style="--iop:52%"></span>
           <span class="t">언리얼 맵 제작</span><i class="sdot"></i><span class="stag">제작</span></a>
-        <a class="sit is-dupe" href="#" data-id="foxforest" data-tags="make unity end" style="--ac:var(--c-build)">
+        <a class="sit is-dupe" href="#foxforest" data-id="foxforest" data-tags="make unity end" style="--ac:var(--c-build)">
           <span class="sic"><img src="assets/img/foxforest/thumb.jpg" alt=""></span>
           <span class="t">여우숲</span><i class="sdot sdot--end"></i><span class="stag">제작</span></a>
-        <a class="sit" href="#" data-id="crimson-balrog" data-tags="make msw live" style="--ac:var(--c-build)">
+        <a class="sit" href="#crimson-balrog" data-id="crimson-balrog" data-tags="make msw live" style="--ac:var(--c-build)">
           <span class="sic"><img src="assets/img/crimson-balrog/thumb.jpg" alt=""></span>
           <span class="t">누크발</span><i class="sdot sdot--live"></i><span class="stag">제작</span></a>
-        <a class="sit is-dupe" href="#" data-id="onepluone" data-tags="make msw live" style="--ac:var(--c-build)">
+        <a class="sit is-dupe" href="#onepluone" data-id="onepluone" data-tags="make msw live" style="--ac:var(--c-build)">
           <span class="sic"><img src="assets/img/onepluone/thumb.jpg" alt=""></span>
           <span class="t">원쁠원</span><i class="sdot sdot--live"></i><span class="stag">제작</span></a>
 
         <div class="sgrp" data-grp id="sGrpProp">
           <button class="sgf" type="button" aria-expanded="true" aria-label="제안서 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
-          <a class="sgl" href="#" data-view="cat-prop"><span class="sgt">제안서 (2)</span></a></div>
-        <a class="sit" href="#" data-id="hesti-character" data-tags="prop figma" style="--ac:var(--c-prop)">
+          <a class="sgl" href="#cat-prop" data-view="cat-prop"><span class="sgt">제안서 (2)</span></a></div>
+        <a class="sit" href="#hesti-character" data-id="hesti-character" data-tags="prop figma" style="--ac:var(--c-prop)">
           <span class="sic"><img src="assets/img/hesti-character/thumb.jpg" alt="" style="--iop:26%"></span>
           <span class="t">명일방주: 엔드필드 — 헤스티</span><i class="sdot"></i><span class="stag">캐릭터</span></a>
-        <a class="sit" href="#" data-id="nidalee-character" data-tags="prop figma" style="--ac:var(--c-prop)">
+        <a class="sit" href="#nidalee-character" data-id="nidalee-character" data-tags="prop figma" style="--ac:var(--c-prop)">
           <span class="sic"><img src="assets/img/nidalee-character/thumb.jpg" alt="" style="--iop:30%"></span>
           <span class="t">LOL — 니달리</span><i class="sdot"></i><span class="stag">캐릭터</span></a>
 
         <!-- ★ 지시 6 — 33원정대만 후크를 남기고 나머지 셋은 게임명만 둔다(사용자가 뒤에 직접 붙인다). -->
         <div class="sgrp" data-grp id="sGrpReview">
           <button class="sgf" type="button" aria-expanded="true" aria-label="리뷰 : 기획 관점에서 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
-          <a class="sgl" href="#" data-view="cat-review"><span class="sgt">리뷰 : 기획 관점에서 (7)</span></a></div>
-        <a class="sit" href="#" data-id="rv-fabledom" data-tags="review" style="--ac:var(--c-review)" title="페이블덤 | 조회수 6.3K, 댓글 110">
+          <a class="sgl" href="#cat-review" data-view="cat-review"><span class="sgt">리뷰 : 기획 관점에서 (7)</span></a></div>
+        <a class="sit" href="#rv-fabledom" data-id="rv-fabledom" data-tags="review" style="--ac:var(--c-review)" title="페이블덤 | 조회수 6.3K, 댓글 110">
           <span class="sic"><img src="assets/img/reviews/fabledom.jpg" alt="" style="--iop:40%"></span>
           <span class="t">페이블덤 <span class="tsub">| 조회수 6.3K</span></span><i class="sdot"></i><span class="stag">리뷰</span></a>
-        <a class="sit" href="#" data-id="rv-cataclismo" data-tags="review" style="--ac:var(--c-review)" title="카타클리스모 | 조회수 1.5K, 댓글 1.2K">
+        <a class="sit" href="#rv-cataclismo" data-id="rv-cataclismo" data-tags="review" style="--ac:var(--c-review)" title="카타클리스모 | 조회수 1.5K, 댓글 1.2K">
           <span class="sic"><img src="assets/img/reviews/cataclismo.jpg" alt="" style="--iop:40%"></span>
           <span class="t">카타클리스모 <span class="tsub">| 조회수 1.5K, 댓글 1.2K</span></span><i class="sdot"></i><span class="stag">리뷰</span></a>
-        <a class="sit" href="#" data-id="rv-exp33" data-tags="review" style="--ac:var(--c-review)">
+        <a class="sit" href="#rv-exp33" data-id="rv-exp33" data-tags="review" style="--ac:var(--c-review)">
           <span class="sic"><img src="assets/img/reviews/exp33.jpg" alt="" style="--iop:34%"></span>
           <span class="t">33원정대:는 리듬게임이다.</span><i class="sdot"></i><span class="stag">리뷰</span></a>
-        <a class="sit" href="#" data-id="rv-detroit" data-tags="review" style="--ac:var(--c-review)">
+        <a class="sit" href="#rv-detroit" data-id="rv-detroit" data-tags="review" style="--ac:var(--c-review)">
           <span class="sic"><img src="assets/img/reviews/detroit.jpg" alt="" style="--iop:36%"></span>
           <span class="t">디트로이트</span><i class="sdot"></i><span class="stag">리뷰</span></a>
-        <a class="sit" href="#" data-id="rv-dididig" data-tags="review" style="--ac:var(--c-review)">
+        <a class="sit" href="#rv-dididig" data-id="rv-dididig" data-tags="review" style="--ac:var(--c-review)">
           <span class="sic"><img src="assets/img/reviews/dididig.jpg" alt="" style="--iop:40%"></span>
           <span class="t">디디딕</span><i class="sdot"></i><span class="stag">리뷰</span></a>
-        <a class="sit" href="#" data-id="rv-seolnyeo" data-tags="review" style="--ac:var(--c-review)">
+        <a class="sit" href="#rv-seolnyeo" data-id="rv-seolnyeo" data-tags="review" style="--ac:var(--c-review)">
           <span class="sic"><img src="assets/img/reviews/seolnyeo.jpg" alt="" style="--iop:44%"></span>
           <span class="t">봄을 부르는 설녀</span><i class="sdot"></i><span class="stag">리뷰</span></a>
-        <a class="sit" href="#" data-id="rv-maid" data-tags="review" style="--ac:var(--c-review)">
+        <a class="sit" href="#rv-maid" data-id="rv-maid" data-tags="review" style="--ac:var(--c-review)">
           <span class="sic"><img src="assets/img/reviews/maid.jpg" alt="" style="--iop:40%"></span>
           <span class="t">폭풍의 메이드</span><i class="sdot"></i><span class="stag">리뷰</span></a>
 
@@ -2262,10 +2285,12 @@ a.pv-l:hover{color:var(--sblue)}
     </aside>
 
     <!-- 메인 -->
-    <main class="main" id="main">
+    <main class="main" id="main" tabindex="-1">
 
       <!-- ═════ 라이브러리 홈 ═════ -->
       <div class="view is-on" id="vHome">
+        <!-- 뷰마다 h1 하나 — 화면 전환 때 포커스가 내려앉는 자리이기도 하다(show() 끝) -->
+        <h1 class="sr">배현 · 게임기획 포트폴리오</h1>
 
         <!-- ① 새로운 업데이트 -->
         <section class="sect">
@@ -2283,7 +2308,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <p>분야별 기획 철학, 재미 철학, 일, AI까지</p>
               </span>
             </a>
-            <a class="ncard ncard--go" href="#" data-view="rv-fabledom" style="--ac:var(--c-review)">
+            <a class="ncard ncard--go" href="#rv-fabledom" data-view="rv-fabledom" style="--ac:var(--c-review)">
               <img src="assets/img/reviews/fabledom.jpg" alt="페이블덤 — 성벽 마을과 제목 로고" loading="lazy" decoding="async">
               <span class="tx">
                 <span class="kd">페이블덤 <span class="badge-hot">HOT</span> <em>2026.11.16</em></span>
@@ -2291,7 +2316,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <p>STOVE · <b style="display:inline;font-size:inherit;color:var(--sred-gl)">조회수 6.3K</b></p>
               </span>
             </a>
-            <a class="ncard ncard--go" href="#" data-view="site-resume" data-spot="1" style="--ac:var(--c-build)">
+            <a class="ncard ncard--go" href="#site-resume" data-view="site-resume" data-spot="1" style="--ac:var(--c-build)">
               <img src="assets/img/profile/bae-yellow.jpg" alt="배현 — 노란 후드를 쓴 워크숍 현장" loading="lazy" decoding="async">
               <span class="tx">
                 <span class="kd">이 사람에 관하여</span>
@@ -2299,7 +2324,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <p>기업이 신뢰하는 강점/성향 테스트</p>
               </span>
             </a>
-            <a class="ncard ncard--go" href="#" data-view="unreal-level" style="--ac:var(--c-build)">
+            <a class="ncard ncard--go" href="#unreal-level" data-view="unreal-level" style="--ac:var(--c-build)">
               <img src="assets/img/unreal-level/echo.jpg" alt="언리얼 에디터에서 내려다본 성채형 맵 블록아웃" loading="lazy" decoding="async">
               <span class="tx">
                 <span class="kd">언리얼 맵 제작</span>
@@ -2315,7 +2340,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <p>linkedin.com/in/baehyun</p>
               </span>
             </a>
-            <a class="ncard ncard--go" href="#" data-view="rv-seolnyeo" style="--ac:var(--c-review)">
+            <a class="ncard ncard--go" href="#rv-seolnyeo" data-view="rv-seolnyeo" style="--ac:var(--c-review)">
               <img src="assets/img/reviews/seolnyeo.jpg" alt="봄을 부르는 설녀 — 눈발 속에 누운 백발의 설녀" loading="lazy" decoding="async">
               <span class="tx">
                 <span class="kd">봄을 부르는 설녀</span>
@@ -2323,7 +2348,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <p>STOVE 크루 리뷰 · 전 엔딩 수집</p>
               </span>
             </a>
-            <a class="ncard ncard--go" href="#" data-view="crimson-balrog" style="--ac:var(--c-build)">
+            <a class="ncard ncard--go" href="#crimson-balrog" data-view="crimson-balrog" style="--ac:var(--c-build)">
               <img src="assets/img/crimson-balrog/carousel.jpg" alt="누크발 — 소환진 위로 강림한 크림슨 발록" loading="lazy" decoding="async">
               <span class="tx">
                 <span class="kd">누크발</span>
@@ -2331,7 +2356,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <p>누적 플레이어 23명 (10월 13일)</p>
               </span>
             </a>
-            <a class="ncard ncard--go" href="#" data-view="onepluone" style="--ac:var(--c-build)">
+            <a class="ncard ncard--go" href="#onepluone" data-view="onepluone" style="--ac:var(--c-build)">
               <img src="assets/img/onepluone/echo.jpg" alt="원쁠원 — 손을 맞잡은 두 주인공" loading="lazy" decoding="async">
               <span class="tx">
                 <span class="kd">원쁠원 <em>LIVE</em></span>
@@ -2358,35 +2383,35 @@ a.pv-l:hover{color:var(--sblue)}
             <div class="sc-stage" id="scStage" role="region" aria-roledescription="carousel" aria-label="프로젝트 전시대">
               <article class="sc-card" data-id="onepluone" data-cat="build" data-kind="제작"
                 data-title="“1인 2역의 새로운 전투 문법”" data-project="통합 리드 기획 · [넥슨-메커톤] 원쁠원">
-                <a href="#"><img src="assets/img/onepluone/echo.jpg" alt="원쁠원 — 손을 맞잡은 두 주인공" loading="lazy" decoding="async"></a>
+                <a href="#onepluone"><img src="assets/img/onepluone/echo.jpg" alt="원쁠원 — 손을 맞잡은 두 주인공" loading="lazy" decoding="async"></a>
               </article>
               <article class="sc-card" data-id="foxforest" data-cat="build" data-kind="제작"
                 data-title="동양풍 공포를 시스템화하다" data-project="통합 리드 기획 · [졸업전시회] 여우숲">
-                <a href="#"><img src="assets/img/foxforest/echo.jpg" alt="여우숲 — 아홉 꼬리 구미호 원화" loading="lazy" decoding="async"></a>
+                <a href="#foxforest"><img src="assets/img/foxforest/echo.jpg" alt="여우숲 — 아홉 꼬리 구미호 원화" loading="lazy" decoding="async"></a>
               </article>
               <article class="sc-card" data-id="hzd-quest" data-cat="rev" data-kind="역기획서" data-game="호라이즌: 제로 던"
                 data-title="오픈월드 속 던전 - 퀘스트 데이터" data-project="퀘스트 역기획 · 가마솥 SIGMA">
-                <a href="#"><img src="assets/img/hzd-quest/01.webp" alt="가마솥 SIGMA — 사막 협곡의 삼각 구조물 입구" loading="lazy" decoding="async"></a>
+                <a href="#hzd-quest"><img src="assets/img/hzd-quest/01.webp" alt="가마솥 SIGMA — 사막 협곡의 삼각 구조물 입구" loading="lazy" decoding="async"></a>
               </article>
               <article class="sc-card" data-id="endfield-level" data-cat="rev" data-kind="역기획서" data-game="명일방주: 엔드필드"
                 data-title="왜 던전을 물에 잠갔을까" data-project="레벨 역기획 · 무릉 천정원 지하">
-                <a href="#"><img src="assets/img/endfield-level/01.webp" alt="무릉 천정원 지하 — 수몰된 목조 구조물" loading="lazy" decoding="async"></a>
+                <a href="#endfield-level"><img src="assets/img/endfield-level/01.webp" alt="무릉 천정원 지하 — 수몰된 목조 구조물" loading="lazy" decoding="async"></a>
               </article>
               <article class="sc-card" data-id="ymir-system" data-cat="rev" data-kind="역기획서" data-game="레전드 오브 이미르"
                 data-title="뽑기의 뒷문을 성장으로 바꾼 시스템" data-project="시스템 역기획 · 스토리덱">
-                <a href="#"><img src="assets/img/ymir-system/cover.jpg" alt="레전드 오브 이미르 인게임 스토리덱 화면" loading="lazy" decoding="async"></a>
+                <a href="#ymir-system"><img src="assets/img/ymir-system/cover.jpg" alt="레전드 오브 이미르 인게임 스토리덱 화면" loading="lazy" decoding="async"></a>
               </article>
               <article class="sc-card" data-id="hesti-character" data-cat="prop" data-kind="제안서" data-game="명일방주: 엔드필드"
                 data-title="[엔드필드] 6성 뱅가드 제안서" data-project="캐릭터 기획 · 스킬셋 · 리소스 계획">
-                <a href="#"><img src="assets/img/hesti-character/carousel.jpg" alt="헤스티 — 장창과 화염 방패를 든 열기 속성 뱅가드" loading="lazy" decoding="async"></a>
+                <a href="#hesti-character"><img src="assets/img/hesti-character/carousel.jpg" alt="헤스티 — 장창과 화염 방패를 든 열기 속성 뱅가드" loading="lazy" decoding="async"></a>
               </article>
               <article class="sc-card" data-id="nidalee-character" data-cat="prop" data-kind="제안서" data-game="리그 오브 레전드"
                 data-title="니달리를 MMORPG로 번역하다" data-project="캐릭터 기획 · 비선형 퀘스트">
-                <a href="#"><img src="assets/img/nidalee-character/carousel.jpg" alt="니달리 응용 신규 캐릭터 제안서 — 마녀 니달리 콘셉트 아트" loading="lazy" decoding="async"></a>
+                <a href="#nidalee-character"><img src="assets/img/nidalee-character/carousel.jpg" alt="니달리 응용 신규 캐릭터 제안서 — 마녀 니달리 콘셉트 아트" loading="lazy" decoding="async"></a>
               </article>
               <article class="sc-card" data-id="crimson-balrog" data-cat="build" data-kind="제작"
                 data-title="“누가 크림슨 발록을 소환했는가”" data-project="소셜 추리 룰 기획 · [MSW] 누크발">
-                <a href="#"><img src="assets/img/crimson-balrog/carousel.jpg" alt="누크발 — 소환진 위로 강림한 크림슨 발록" loading="lazy" decoding="async"></a>
+                <a href="#crimson-balrog"><img src="assets/img/crimson-balrog/carousel.jpg" alt="누크발 — 소환진 위로 강림한 크림슨 발록" loading="lazy" decoding="async"></a>
               </article>
               <span class="vbadge sc-yt"><svg viewBox="0 0 24 17" role="img" aria-label="유튜브"><rect width="24" height="17" rx="4" fill="#f00"/><path d="M9.6 4.6v7.8l6.6-3.9z" fill="#fff"/></svg>조회수 1K달성</span>
               <button class="sc-arw sc-arw--prev" type="button" id="scPrev" aria-label="이전 프로젝트">&lsaquo;</button>
@@ -2411,7 +2436,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <span>분야별 기획 철학, 재미 철학, 일, AI까지</span>
               </span>
             </a>
-            <a class="rcard" href="#" data-id="crimson-balrog" style="--ac:var(--c-build)">
+            <a class="rcard" href="#crimson-balrog" data-id="crimson-balrog" style="--ac:var(--c-build)">
               <img src="assets/img/crimson-balrog/carousel.jpg" alt="누크발 — 소환진 위로 강림한 크림슨 발록">
               <span class="tx">
                 <span class="kd">2026.09 · 서비스 중</span>
@@ -2419,7 +2444,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <span>20일 · 176 커밋 · 기획 1인 · 누적 23명</span>
               </span>
             </a>
-            <a class="rcard" href="#" data-id="unreal-level" style="--ac:var(--c-build); --z:1.03">
+            <a class="rcard" href="#unreal-level" data-id="unreal-level" style="--ac:var(--c-build); --z:1.03">
               <img src="assets/img/unreal-level/echo.jpg" alt="언리얼 에디터에서 내려다본 성채형 맵 블록아웃">
               <span class="tx">
                 <span class="kd">2026.08 · 블루 프린트</span>
@@ -2427,7 +2452,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <span>맵 3종 · 모작 1 · 창작 2 · 영상 3편</span>
               </span>
             </a>
-            <a class="rcard" href="#" data-id="onepluone" style="--ac:var(--c-build)">
+            <a class="rcard" href="#onepluone" data-id="onepluone" style="--ac:var(--c-build)">
               <img src="assets/img/onepluone/echo.jpg" alt="원쁠원 — 손을 맞잡은 두 주인공">
               <span class="tx">
                 <span class="kd">2026.07 · 서비스 중</span>
@@ -2455,7 +2480,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <img class="tsn-th" src="assets/img/tension/mureung-thumb.webp?v=20261019a" width="1024" height="724" loading="lazy" decoding="async" alt="">
                 <span class="dsh-z" aria-hidden="true">크게 보기</span>
               </a>
-              <a class="tsn-n" href="#" data-view="endfield-level">무릉: 천정원 지하<i>역기획서</i></a>
+              <a class="tsn-n" href="#endfield-level" data-view="endfield-level">무릉: 천정원 지하<i>역기획서</i></a>
               <p class="tsn-r"><b class="tsv tsv--fail">실패</b><b class="tsb">10 BEATS</b></p>
               <p class="tsn-d">전투 부재가 학습되는 순간 긴장이 사라진다 &mdash; 남는 건 해금 기대감뿐</p>
             </div>
@@ -2466,7 +2491,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <img class="tsn-th" src="assets/img/tension/sigma-thumb.webp?v=20261019a" width="1024" height="724" loading="lazy" decoding="async" alt="">
                 <span class="dsh-z" aria-hidden="true">크게 보기</span>
               </a>
-              <a class="tsn-n" href="#" data-view="hzd-quest">가마솥 SIGMA<i>역기획서</i></a>
+              <a class="tsn-n" href="#hzd-quest" data-view="hzd-quest">가마솥 SIGMA<i>역기획서</i></a>
               <p class="tsn-r"><b class="tsv">훌륭</b><b class="tsb">9 BEATS</b></p>
               <p class="tsn-d">잠입 학습 &rarr; 선택 가능한 중간 난관 &rarr; 보스 클라이맥스와 보상</p>
             </div>
@@ -2477,7 +2502,7 @@ a.pv-l:hover{color:var(--sblue)}
                 <img class="tsn-th" src="assets/img/tension/foxforest-thumb.webp?v=20261019b" width="1024" height="724" loading="lazy" decoding="async" alt="">
                 <span class="dsh-z" aria-hidden="true">크게 보기</span>
               </a>
-              <a class="tsn-n" href="#" data-view="foxforest">여우숲<i>제작 · 자기 비판</i></a>
+              <a class="tsn-n" href="#foxforest" data-view="foxforest">여우숲<i>제작 · 자기 비판</i></a>
               <p class="tsn-r"><b class="tsv">아쉬움</b><b class="tsb">7 BEATS</b></p>
               <p class="tsn-d">파수꾼 배치가 일관돼 추격 긴장이 갈수록 감쇠</p>
             </div>
@@ -2495,9 +2520,9 @@ a.pv-l:hover{color:var(--sblue)}
           <!-- ★ RULE 2 — 분류가 색이고, 분류 안에서는 배지 구성과 상세 3줄의 **라벨까지** 같다.
                제작 = ENGINE / SCALE / STATUS · 역기획·제안 = BASE / PLAY / DOC.
                한 카드만 다른 라벨을 쓰면 그 줄이 곧바로 '튄' 것으로 읽힌다 — 라벨을 새로 만들지 말 것. -->
-          <div class="pgrid" id="pgrid" role="list">
+          <div class="pgrid" id="pgrid" aria-label="모든 프로젝트">
 
-            <a class="gc" role="listitem" href="#" data-id="hzd-quest" data-tags="rev figma" style="--ac:var(--c-rev)">
+            <a class="gc" href="#hzd-quest" data-id="hzd-quest" data-tags="rev figma" style="--ac:var(--c-rev)">
               <span class="gc-fr"><img class="gc-im" src="assets/img/hzd-quest/01.webp" alt="가마솥 SIGMA — 사막 협곡의 거대한 삼각 구조물 입구"><span class="gc-sc"></span></span><span class="gc-br"></span>
               <span class="gc-top"><span class="b b--kind">역기획서</span><span class="b b--play">83.4시간</span></span>
               <span class="gc-tx">
@@ -2511,7 +2536,7 @@ a.pv-l:hover{color:var(--sblue)}
               </span>
             </a>
 
-            <a class="gc" role="listitem" href="#" data-id="endfield-level" data-tags="rev figma" style="--ac:var(--c-rev)">
+            <a class="gc" href="#endfield-level" data-id="endfield-level" data-tags="rev figma" style="--ac:var(--c-rev)">
               <span class="gc-fr"><img class="gc-im" src="assets/img/endfield-level/01.webp" alt="무릉 천정원 지하 — 수몰된 목조 구조물"><span class="gc-sc"></span></span><span class="gc-br"></span>
               <span class="gc-top"><span class="b b--kind">역기획서</span><span class="b b--play">LV.60 만렙</span></span>
               <span class="gc-tx">
@@ -2525,7 +2550,7 @@ a.pv-l:hover{color:var(--sblue)}
               </span>
             </a>
 
-            <a class="gc" role="listitem" href="#" data-id="ymir-system" data-tags="rev" style="--ac:var(--c-rev)">
+            <a class="gc" href="#ymir-system" data-id="ymir-system" data-tags="rev" style="--ac:var(--c-rev)">
               <span class="gc-fr"><img class="gc-im" src="assets/img/ymir-system/cover.jpg" alt="레전드 오브 이미르 인게임 스토리덱 화면"><span class="gc-sc"></span></span><span class="gc-br"></span>
               <span class="gc-top"><span class="b b--kind">역기획서</span><span class="b b--play">메인 퀘스트 7장</span></span>
               <span class="gc-tx">
@@ -2539,7 +2564,7 @@ a.pv-l:hover{color:var(--sblue)}
               </span>
             </a>
 
-            <a class="gc" role="listitem" href="#" data-id="hesti-character" data-tags="prop figma" style="--ac:var(--c-prop)">
+            <a class="gc" href="#hesti-character" data-id="hesti-character" data-tags="prop figma" style="--ac:var(--c-prop)">
               <span class="gc-fr"><img class="gc-im" src="assets/img/hesti-character/carousel.jpg" alt="헤스티 — 장창과 화염 방패를 든 열기 속성 뱅가드"><span class="gc-sc"></span></span><span class="gc-br"></span>
               <span class="gc-top"><span class="b b--kind">제안서</span><span class="b b--play">LV.60 만렙</span></span>
               <span class="gc-tx">
@@ -2553,7 +2578,7 @@ a.pv-l:hover{color:var(--sblue)}
               </span>
             </a>
 
-            <a class="gc" role="listitem" href="#" data-id="nidalee-character" data-tags="prop figma" style="--ac:var(--c-prop); --op:56%">
+            <a class="gc" href="#nidalee-character" data-id="nidalee-character" data-tags="prop figma" style="--ac:var(--c-prop); --op:56%">
               <span class="gc-fr"><img class="gc-im" src="assets/img/nidalee-character/carousel.jpg" alt="니달리 응용 신규 캐릭터 제안서 — 마녀 니달리 콘셉트 아트"><span class="gc-sc"></span></span><span class="gc-br"></span>
               <span class="gc-top"><span class="b b--kind">제안서</span><span class="b b--play">숙련도 20만+</span></span>
               <span class="gc-tx">
@@ -2567,7 +2592,7 @@ a.pv-l:hover{color:var(--sblue)}
               </span>
             </a>
 
-            <a class="gc" role="listitem" href="#" data-id="unreal-level" data-tags="make ue5" style="--ac:var(--c-build)">
+            <a class="gc" href="#unreal-level" data-id="unreal-level" data-tags="make ue5" style="--ac:var(--c-build)">
               <span class="gc-fr"><img class="gc-im" src="assets/img/unreal-level/echo.jpg" alt="언리얼 에디터에서 내려다본 성채형 맵 블록아웃"><span class="gc-sc"></span></span><span class="gc-br"></span>
               <span class="gc-top"><span class="b b--kind">제작</span><span class="b b--ing">블루 프린트</span></span>
               <span class="gc-tx">
@@ -2581,7 +2606,7 @@ a.pv-l:hover{color:var(--sblue)}
               </span>
             </a>
 
-            <a class="gc" role="listitem" href="#" data-id="foxforest" data-tags="make unity end" style="--ac:var(--c-build)">
+            <a class="gc" href="#foxforest" data-id="foxforest" data-tags="make unity end" style="--ac:var(--c-build)">
               <span class="gc-fr"><img class="gc-im" src="assets/img/foxforest/echo.jpg" alt="여우숲 — 아홉 꼬리 구미호 원화"><span class="gc-sc"></span></span><span class="gc-br"></span>
               <span class="gc-top"><span class="b b--kind">제작</span><span class="b b--end">전시·배포 종료</span></span>
               <span class="gc-tx">
@@ -2595,7 +2620,7 @@ a.pv-l:hover{color:var(--sblue)}
               </span>
             </a>
 
-            <a class="gc" role="listitem" href="#" data-id="crimson-balrog" data-tags="make msw live" style="--ac:var(--c-build)">
+            <a class="gc" href="#crimson-balrog" data-id="crimson-balrog" data-tags="make msw live" style="--ac:var(--c-build)">
               <span class="gc-fr"><img class="gc-im" src="assets/img/crimson-balrog/carousel.jpg" alt="누크발 — 소환진 위로 강림한 크림슨 발록"><span class="gc-sc"></span></span><span class="gc-br"></span>
               <span class="gc-top"><span class="b b--kind">제작</span><span class="b b--live">서비스 중 · 23명</span></span>
               <span class="gc-tx">
@@ -2609,7 +2634,7 @@ a.pv-l:hover{color:var(--sblue)}
               </span>
             </a>
 
-            <a class="gc" role="listitem" href="#" data-id="onepluone" data-tags="make msw live" style="--ac:var(--c-build)">
+            <a class="gc" href="#onepluone" data-id="onepluone" data-tags="make msw live" style="--ac:var(--c-build)">
               <span class="gc-fr"><img class="gc-im" src="assets/img/onepluone/echo.jpg" alt="원쁠원 — 손을 맞잡은 두 주인공"><span class="gc-sc"></span></span><span class="gc-br"></span>
               <span class="gc-top"><span class="b b--kind">제작</span><span class="b b--live">서비스 중 · 44명</span></span>
               <span class="gc-tx">
@@ -3615,6 +3640,7 @@ a.pv-l:hover{color:var(--sblue)}
            ★ 격자는 **사이드바 DOM 을 그때그때 읽어** 만든다. 하드코딩한 목록을 두지 말 것 —
              즐겨찾기는 실행 중에 끌어 놓기로 늘고 주는데, 사본을 두면 그 순간 어긋난다. -->
       <div class="view dv" id="vCollection">
+        <h1 class="sr" id="clH1"></h1>
         <div class="rowh cl-h"><h2 id="clTitle"></h2><span class="c" id="clCount"></span></div>
         <div class="cl-sort">
           <label for="clSort">정렬 기준</label>
@@ -3643,6 +3669,7 @@ a.pv-l:hover{color:var(--sblue)}
                재생은 어느 파사드를 눌러도 확대 팝업에서 크게 일어난다 — 인라인에서 클 이유가 없다.
              ★ 갈래 제목·설명 원문은 아래 h3/.gd 가 원본이다(JS 상수에서 이리로 내렸다). -->
       <div class="view dv" id="vSiteYoutube">
+       <h1 class="sr">유튜브</h1>
        <div class="ystore">
         <div class="emb-bar"><span class="g">YOUTUBE</span><b>취미로 운영하는 게임 유튜브 채널</b>
           <a class="go" href="https://www.youtube.com/@endfield_univ" target="_blank" rel="noopener">youtube.com/@endfield_univ ↗</a></div>
@@ -3671,6 +3698,7 @@ a.pv-l:hover{color:var(--sblue)}
       </div>
 
       <div class="view dv" id="vSiteAnalysis" style="--ac:var(--c-review)">
+        <h1 class="sr">게임 리뷰</h1>
         <div class="emb-bar"><span class="g">REVIEW</span><b>기획자 시선의 게임 리뷰</b>
           <span class="pt">스마일게이트 스토브 크루 3기</span></div>
         <p class="tabnote">게임을 뜯어보는 일은 문서 밖에서도 이어집니다. 판정 프레임과 분기 노드를 직접 세고,
@@ -3764,6 +3792,7 @@ a.pv-l:hover{color:var(--sblue)}
       </div>
 
       <div class="view dv" id="vSitePlay">
+        <h1 class="sr">PLAY</h1>
         <div class="emb-bar"><span class="g">PLAY</span><b>2025 이후 플레이 이력</b><span class="pt" id="playAsof"></span></div>
         <p class="tabnote">게임을 좋아해서 시작한 일들입니다.</p>
         <div id="playGenres"></div>
@@ -3859,17 +3888,17 @@ a.pv-l:hover{color:var(--sblue)}
             <div class="dpan">
               <h3>게임 엔진 — 프로젝트로 검증</h3>
               <div class="engs">
-                <a class="eng" href="#" data-view="unreal-level">
+                <a class="eng" href="#unreal-level" data-view="unreal-level">
                   <img src="assets/img/skmore/unreal-map.jpg" alt="" loading="lazy" decoding="async">
                   <b>Unreal Engine<span>제작 기록으로 검증 &rarr;</span></b>
                   <p>엄폐 간격·시야선·동선을 손으로 익힌 FPS 맵 2종 + RPG 맵 1종 — 모작 1 · 창작 2</p>
                 </a>
-                <a class="eng" href="#" data-view="foxforest">
+                <a class="eng" href="#foxforest" data-view="foxforest">
                   <img src="assets/img/skmore/foxforest.jpg" alt="" loading="lazy" decoding="async">
                   <b>Unity 3D<span>프로젝트로 검증 &rarr;</span></b>
                   <p>공포·레이싱·퍼즐을 하나의 코어 루프로 묶은 졸업작품 — 10개월 · 2인 팀 총괄 기획</p>
                 </a>
-                <a class="eng" href="#" data-view="onepluone">
+                <a class="eng" href="#onepluone" data-view="onepluone">
                   <img src="assets/img/skmore/onepluone.jpg" alt="" loading="lazy" decoding="async">
                   <b>MapleStory Worlds<span>프로젝트로 검증 &rarr;</span></b>
                   <p>한 명이 두 캐릭터를 동시에 조작하는 보스전 — 지금도 서비스 중인 라이브 게임</p>
@@ -3979,9 +4008,9 @@ a.pv-l:hover{color:var(--sblue)}
             </div>
             <div class="dpan">
               <h3>채널 · 링크</h3>
-              <a class="pv-l" href="#" data-view="site-youtube"><span class="rd">유튜브</span>게임 채널 / 조회수 421,345회</a>
+              <a class="pv-l" href="#site-youtube" data-view="site-youtube"><span class="rd">유튜브</span>게임 채널 / 조회수 421,345회</a>
               <a class="pv-l" href="https://blog.naver.com/cl0udwoon" target="_blank" rel="noopener"><span class="rd">블로그</span>게임 및 IT / 조회수 18,646</a>
-              <a class="pv-l" href="#" data-view="site-analysis"><span class="rd">대표활동</span>스마일게이트 스토브 3기</a>
+              <a class="pv-l" href="#site-analysis" data-view="site-analysis"><span class="rd">대표활동</span>스마일게이트 스토브 3기</a>
               <a class="dlink" href="mailto:qogus_@naver.com"><span class="k">MAIL</span>qogus_@naver.com<span class="x">&rarr;</span></a>
               <a class="dlink" href="https://buly.kr/3NK26CP" target="_blank" rel="noopener"><span class="k">NOTE</span>노션 · 대학생활 전체<span class="x">&#8599;</span></a>
               <a class="dlink" href="https://github.com/00ny/00ny.github.io/commits/main" target="_blank" rel="noopener"><span class="k">GIT</span>사이트 빌드 히스토리<span class="x">&#8599;</span></a>
@@ -4101,9 +4130,13 @@ function toast(msg){
 var openDD = null;
 function closeDD(){
   if(!openDD) return;
+  /* ★ 패널은 visibility 로 숨긴다 — 안에 포커스가 남아 있으면 body 로 떨어져
+     다음 Tab 이 문서 처음부터 다시 시작한다. 연 버튼으로 돌려준다. */
+  var btn = openDD.btn, inside = openDD.pan.contains(document.activeElement);
   openDD.pan.classList.remove('is-open');
-  if(openDD.btn.hasAttribute('aria-expanded')) openDD.btn.setAttribute('aria-expanded','false');
+  if(btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded','false');
   openDD = null;
+  if(inside && btn.focus) btn.focus();
 }
 function bindDD(btnId, panId){
   var btn = document.getElementById(btnId), pan = document.getElementById(panId);
@@ -4458,7 +4491,7 @@ var PLAY_GENRES = [
       '<span class="sp"></span>' +
       (remark ? '<span class="ppw">' + esc(remark) + '</span>' : '') +
       (g.sub ? '<span class="pm-sub">' + esc(g.sub) + '</span>' : '') +
-      (g.review ? '<a class="rlink" href="#" data-view="' + (rvOf(g.name) || 'site-analysis') + '">리뷰 →</a>' : '') +
+      (g.review ? '<a class="rlink" href="#' + (rvOf(g.name) || 'site-analysis') + '" data-view="' + (rvOf(g.name) || 'site-analysis') + '">리뷰 →</a>' : '') +
     '</div>';
   }
 
@@ -5010,10 +5043,13 @@ function slbClose(){
   slbLast = null;
 }
 document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape' && slb && slb.classList.contains('on')){
+  if(!slb || !slb.classList.contains('on')) return;
+  if(e.key === 'Escape'){
     e.stopImmediatePropagation();
     slbClose();
   }
+  /* ★ 포커스 가능 요소가 닫기 버튼 하나뿐이라 Tab 을 가두지 않으면 뒤 페이지로 샌다(aria-modal 무효) */
+  else if(e.key === 'Tab'){ e.preventDefault(); slbX.focus(); }
 });
 [].forEach.call(document.querySelectorAll('a[data-shot]'), function(a){
   a.addEventListener('click', function(e){ e.preventDefault(); slbOpen(a); });
@@ -5139,6 +5175,7 @@ function fillCollection(name){
   /* 제목은 머리 라벨에서 개수 괄호를 떼고 쓴다 — 즐겨찾기 개수는 실행 중에 바뀐다 */
   var lab = head.querySelector('.sgt').textContent.replace(/\s*\(\d+\)\s*$/, '');
   document.getElementById('clTitle').textContent = lab;
+  document.getElementById('clH1').textContent = lab;   /* 화면에 안 보이는 h1 — 뷰 제목·포커스 착지점 */
   document.getElementById('clCount').textContent = rows.length;
   if(clSort.value === 'ko'){
     rows = rows.slice().sort(function(a, b){
@@ -5150,7 +5187,7 @@ function fillCollection(name){
     var id = r.dataset.id, cv = COVERS[id] || {}, t = r.querySelector('.t').textContent;
     var m = clMeta(id, r);
     var a = document.createElement('a');
-    a.className = 'cl-c'; a.href = '#'; a.dataset.id = id;
+    a.className = 'cl-c'; a.href = '#' + id; a.dataset.id = id;
     a.style.setProperty('--ac', r.style.getPropertyValue('--ac') || d.ac);
     var st = document.createElement('span'); st.className = 'cl-st';
     var fr = document.createElement('span');
@@ -5282,7 +5319,7 @@ function bridge(name){
   }
   return name;
 }
-var mainEl = document.getElementById('main');
+var mainEl = document.getElementById('main'), TITLE0 = document.title;
 function show(name, push){
   if(!known(name)) name = 'home';
   var isRv = !!REVIEWS[name], isCo = !!COLLS[name];
@@ -5319,6 +5356,18 @@ function show(name, push){
   mainEl.scrollTop = 0;
   if(push) NAV.push(name);
   document.documentElement.dataset.view = name;
+  /* ★ 제목은 그 뷰의 h1 에서 가져온다 — '뷰마다 h1 하나'가 이 줄의 전제다(리뷰·모아보기는 위에서 채운 뒤다) */
+  var h1 = v && v.querySelector('h1'), ht = h1 ? (h1.textContent || '').trim() : '';
+  document.title = (ht && name !== 'home') ? ht + ' · 배현 포트폴리오' : TITLE0;
+}
+/* 키보드로 고른 전환만 새 뷰 제목으로 포커스를 옮긴다 — 안 그러면 사이드바 나머지를 전부 지나야 본문에 닿는다 */
+function focusView(name){
+  var key = REVIEWS[name] ? 'review' : COLLS[name] ? 'collection' : name;
+  var v = document.getElementById(VIEWS[key] || VIEWS.home);
+  var t = v && (v.querySelector('h1') || v);
+  if(!t) return;
+  if(!t.hasAttribute('tabindex')) t.setAttribute('tabindex','-1');
+  try{ t.focus({preventScroll:true}); }catch(err){ t.focus(); }
 }
 /* ══════════ 강점 패널 스포트라이트 ═══════════════════════
    ★ 진입 경로 구분은 카드의 data-spot 하나뿐이다 — 탭 '배현'·뒤로가기·새로고침은
@@ -5357,9 +5406,13 @@ document.addEventListener('click', function(e){
   if(!a) return;
   var name = a.dataset.view || a.dataset.id;
   if(!known(name)) return;                       /* 상세가 없는 항목은 실제 문서로 그냥 간다 */
+  /* ★ href 가 진짜 해시인 링크만 수식키를 통과시킨다 — '#' 뿐인 링크를 통과시키면 새 탭이 홈으로 뜬다 */
+  var hv = a.getAttribute('href') || '';
+  if((e.metaKey || e.ctrlKey || e.shiftKey) && hv.charAt(0) === '#' && hv.length > 1) return;
   e.preventDefault();
   closeDD(); closeSbar();
   show(name, true);
+  if(e.detail === 0) focusView(name);             /* 키보드(Enter)로 고른 전환만 */
   if(a.dataset.spot) SPOT();
 });
 /* ══════════ 히스토리 — 막히는 환경 방어 ════════════════
@@ -5406,6 +5459,13 @@ window.addEventListener('popstate', function(e){
   show(name, false);
 });
 show(NAV.init(), false);
+
+/* ★ 기본 동작을 막는다 — 해시가 '#main' 이 되면 popstate 가 bridge 에서 걸러져 홈으로 튕긴다 */
+document.querySelector('.skip').addEventListener('click', function(e){
+  e.preventDefault();
+  try{ mainEl.focus({preventScroll:true}); }catch(err){ mainEl.focus(); }
+  mainEl.scrollTop = 0;
+});
 
 document.getElementById('navBack').addEventListener('click', function(){ NAV.back(); });
 document.getElementById('navFwd').addEventListener('click', function(){ NAV.fwd(); });
@@ -5940,7 +6000,13 @@ var NEAR = (function(){
 
 /* ══════════ 모바일 사이드바 ════════════════════════════ */
 var sbar = document.getElementById('sbar'), burger = document.getElementById('burger');
-function closeSbar(){ sbar.classList.remove('is-open'); burger.setAttribute('aria-expanded','false'); }
+function closeSbar(){
+  /* ★ burger.offsetParent 로 '모바일 폭' 을 판정한다 — 데스크톱에서는 버거가 display:none 이라
+     거기로 포커스를 보내면 포커스가 통째로 사라진다. */
+  var was = sbar.classList.contains('is-open'), inside = sbar.contains(document.activeElement);
+  sbar.classList.remove('is-open'); burger.setAttribute('aria-expanded','false');
+  if(was && inside && burger.offsetParent) burger.focus();
+}
 burger.addEventListener('click', function(e){
   e.stopPropagation();
   var on = sbar.classList.toggle('is-open');

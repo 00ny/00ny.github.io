@@ -2366,6 +2366,10 @@ function youTubeEmbedSrc(idOrUrl, start) {
    ★ group이 비었거나 모르는 값이면 버리지 않고 첫 갈래에 담는다 — 관리자 렌더러가
      아직 group을 안 내보내는 동안에도 영상이 사라지지 않게 하는 안전망이다. */
 (function(){
+  /* ★ assets/img/yt/ 에 실제로 있는 사본 목록이다 — 파일을 넣거나 빼면 여기도 고쳐야 한다.
+     없는 코드를 로컬 경로로 가리키면 매 방문 404 를 찍고 그제서야 CDN 으로 물러난다. */
+  const YT_LOCAL = {AnK7JKS4kOo:1, CrrPiAUJFuY:1, EQrjefizxbA:1, OXLhJAlYUMI:1, PlSGs_secRE:1,
+                    SCmn1cSJTOE:1, SvY9PODsxqw:1, eAHsExNZWng:1, 'nCI9-efJkRY':1, wBBHjFwxMkk:1};
   const groups = [].slice.call(document.querySelectorAll('#youtube .ytb-group'));
   if (!groups.length) return;
   const keys = groups.map(function(g){ return g.getAttribute('data-group'); });
@@ -2392,7 +2396,10 @@ function youTubeEmbedSrc(idOrUrl, start) {
       '<button class="ytf" type="button" data-yt="' + vid + '"' +
       (start > 0 ? ' data-start="' + start + '"' : '') +
       ' data-title="' + t + '" aria-label="영상 재생: ' + t + '">' +
-      '<img class="ytf-img" data-src="assets/img/yt/' + vid + '.jpg" alt="" decoding="async">' +
+      '<img class="ytf-img"' + (YT_LOCAL[vid] === 1
+        ? ' data-src="assets/img/yt/' + vid + '.jpg"'
+        : ' data-src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" data-fb="1"') +
+      ' alt="" decoding="async">' +
       '<span class="ytf-play" aria-hidden="true"></span></button></div>' +
       '<div class="ytb-cap"><b class="ytb-t">' + title + '</b>' +
       '<span class="ytb-views">' + (v.views ? '조회수 ' + v.views : '') + '</span></div>' +

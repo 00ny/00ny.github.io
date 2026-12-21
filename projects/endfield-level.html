@@ -6,6 +6,8 @@
 <title>무릉 천정원 지하 · 레벨 디자인 역기획 — 배현</title>
 <meta name="description" content="아크나이츠: 엔드필드 「무릉: 천정원 지하」 수몰 수직 던전이 물 하나로 공간을 잠그고 여는 과정을 정리한 레벨 디자인 역기획 포트폴리오.">
 <link rel="canonical" href="https://00ny.github.io/projects/endfield-level.html">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="theme-color" content="#0E0F13">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="배현 · 게임기획 포트폴리오">
 <meta property="og:locale" content="ko_KR">
@@ -13,11 +15,13 @@
 <meta property="og:title" content="레벨 디자인 역기획 · 「엔드필드」 무릉 천정원 지하 — 배현">
 <meta property="og:description" content="아크나이츠: 엔드필드 「무릉: 천정원 지하」 수몰 수직 던전이 물 하나로 공간을 잠그고 여는 과정을 층별 도면까지 정리한 레벨 디자인 역기획 포트폴리오.">
 <meta property="og:image" content="https://00ny.github.io/assets/img/endfield-level/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="744">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261030b">
+<link rel="stylesheet" href="../assets/style.css?v=20261222">
 <!-- 웹폰트 2종은 렌더를 막지 않는다(media=print → onload 에서 all).
      외부 스타일시트가 렌더 차단이면 첫 레이아웃이 그것을 기다리고,
      그 사이 파서가 만난 loading="lazy" 이미지가 거리 계산을 못 해 즉시 로드된다.
@@ -84,7 +88,7 @@ section[id]{scroll-margin-top:64px}
 .lab.pro::before{background:var(--patch)}
 
 .nav{position:sticky; top:0; z-index:40; background:rgba(14,15,19,.85);
-  backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
 .nav .brand{font-family:var(--font-mono); font-size:13px; letter-spacing:.1em; font-weight:600}
 .nav .brand b{color:var(--accent)}
@@ -99,7 +103,8 @@ section[id]{scroll-margin-top:64px}
 .hero .grid{display:grid; grid-template-columns:1.05fr .95fr; gap:0; align-items:stretch}
 .hero .band{background:#2f3a47; display:flex; align-items:center; justify-content:center; padding:34px}
 .hero .band figure{margin:0}
-.hero .band img{border:1px solid rgba(255,255,255,.14); box-shadow:0 18px 50px rgba(0,0,0,.35); max-height:480px; object-fit:cover}
+/* ★ height:auto 필수 — img 의 height 속성이 있으면 이 줄이 없을 때 비율이 죽는다 */
+.hero .band img{border:1px solid rgba(255,255,255,.14); box-shadow:0 18px 50px rgba(0,0,0,.35); height:auto; max-height:480px; object-fit:cover}
 .hero .band figcaption{font-family:var(--font-mono); font-size:11px; color:#93A0AC; margin-top:10px; letter-spacing:.05em}
 .hero .panel{padding:64px 52px; display:flex; flex-direction:column; justify-content:center}
 .hero .kick{font-family:var(--font-mono); font-size:12px; letter-spacing:.22em; color:#86CDD8; margin-bottom:18px}
@@ -254,7 +259,7 @@ footer .links{display:flex; flex-direction:column; gap:6px; text-align:right}
 <header class="hero"><div class="grid">
   <div class="band">
     <figure>
-      <img src="../assets/img/endfield-level/01.webp" alt="무릉 — 수몰된 천정원 연못과 그 앞에 선 캐릭터 원화">
+      <img src="../assets/img/endfield-level/01.webp" width="1000" height="620" fetchpriority="high" decoding="async" alt="무릉 — 수몰된 천정원 연못과 그 앞에 선 캐릭터 원화">
       <figcaption>원본 역기획서 표지 수록 원화</figcaption>
     </figure>
   </div>
@@ -786,10 +791,10 @@ footer .links{display:flex; flex-direction:column; gap:6px; text-align:right}
   lb.addEventListener('touchend',function(e){ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>44){ dx<0?next():prev(); } },{passive:true});
 })();
 </script>
-<script src="../assets/docviewer.js?v=20261030b" defer></script>
-<script src="../assets/shellnav.js?v=20261030b" defer></script>
-<script src="../assets/smooth-scroll.js?v=20261030b" defer></script>
-<script src="../assets/analytics.js?v=20261030b" defer></script>
-<script src="../assets/guard.js?v=20261030b" defer></script>
+<script src="../assets/docviewer.js?v=20261222" defer></script>
+<script src="../assets/shellnav.js?v=20261222" defer></script>
+<script src="../assets/smooth-scroll.js?v=20261222" defer></script>
+<script src="../assets/analytics.js?v=20261222" defer></script>
+<script src="../assets/guard.js?v=20261222" defer></script>
 </body>
 </html>

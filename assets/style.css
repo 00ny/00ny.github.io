@@ -27,6 +27,13 @@
   --maxw:1120px;
 }
 
+/* 네이티브 스크롤바·select 팝업·캐럿을 다크로. 이 파일을 읽는 페이지는 전부 다크다
+   (라이트인 crimson-balrog-deck.html 은 이 파일을 읽지 않는다). */
+html{color-scheme:dark}
+/* 선택색은 페이지 토큰을 상속한다(§2-5) — 페이지마다 자기 accent 로 물든다.
+   자체 ::selection 을 가진 3편(hesti·nidalee·onepluone)은 <style>이 뒤라 그쪽이 이긴다. */
+::selection{background:color-mix(in srgb, var(--accent) 38%, transparent); color:#fff}
+
 /* 콘텐츠 보호 — 이미지 드래그·선택·길게 눌러 저장(iOS) 억제. 텍스트 선택은 그대로 둔다(이메일 복사 등) */
 img{
   -webkit-user-drag:none;
@@ -82,7 +89,8 @@ html{scroll-behavior:smooth}
 .site-bar__in{
   max-width:var(--maxw);
   margin:0 auto;
-  padding:0 16px;
+  /* ★ 24px — 본문(.entry-lede__in·.proj-nav__in·목차)과 같은 값이어야 좌측 정렬축이 하나다 */
+  padding:0 24px;
   height:calc(var(--sb-h) - 1px);         /* 테두리 1px 포함해 스트립 총높이 = --sb-h. 페이지 목차의 top 과 정확히 맞물린다 */
   display:flex;
   align-items:center;
@@ -122,7 +130,7 @@ html{scroll-behavior:smooth}
 
 /* 좁은 폭 = 2줄(신원·연락 36 + 문서 라벨 19). 라벨을 지우지 않고 줄을 바꾼다. */
 @media(max-width:679px){
-  .site-bar__in{padding:0 14px}
+  .site-bar__in{padding:0 16px}   /* 모바일 본문(.entry-lede__in 16px)과 같은 축 */
   .site-bar__id{order:1}
   .site-bar__act{order:2}
   .site-bar__where{order:3; flex:0 0 100%; height:19px; line-height:19px; font-size:11px}   /* 36 + 19 + 테두리 1 = --sb-h(56) */
@@ -2278,7 +2286,7 @@ a.hz-edu--yt:hover::after,a.hz-edu--naver:hover::after,a.hz-edu--sg:hover::after
 .cr-chip--game{
   color:#fff; background:rgba(255,255,255,.15);
   border:1px solid rgba(255,255,255,.3);
-  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
 }
 /* 역할 우선 표기 이후 분야 칩은 .cr-big(역할명)과 중복이라 감춘다.
    요소·JS는 남겨 둔다(data-field는 관리자 DB 필드이므로 보존). */
@@ -2286,7 +2294,7 @@ a.hz-edu--yt:hover::after,a.hz-edu--naver:hover::after,a.hz-edu--sg:hover::after
   display:none;
   color:#fff; background:rgba(18,24,31,.55);
   border:1px solid rgba(255,255,255,.6);
-  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
 }
 .cr-big{
   font-family:var(--font-title); font-weight:700;
@@ -2542,7 +2550,7 @@ a.hz-edu--yt:hover::after,a.hz-edu--naver:hover::after,a.hz-edu--sg:hover::after
   display:inline-flex; align-items:center; gap:5px;
   font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:.04em;
   border-radius:4px; padding:3px 8px; white-space:nowrap;
-  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
 }
 .card__status::before{content:""; width:6px; height:6px; border-radius:50%; flex:none}
 .card__status--live{color:#8FEBAC; background:rgba(8,26,15,.68); border:1px solid rgba(74,222,128,.34)}
@@ -2805,7 +2813,10 @@ a.hz-edu--yt:hover::after,a.hz-edu--naver:hover::after,a.hz-edu--sg:hover::after
        갈래가 2단이 되면서 목표 높이가 660px 로 뛰었다. 막지 않으면 쇼츠가 300px 폭·610px
        높이가 되어 **영상 카드보다 커진다** — 곁다리가 본문을 누른다(실측 화면에서 확인하고
        되돌린 값이다). 오른쪽에 남는 폭은 3R-B 이전에도 있던 여백이다(그때는 252px 이 비었다). */
-#youtube{padding:48px 0; --ytd-w:291px;
+/* ★ clip 이어야 한다 — hidden 은 스크롤 컨테이너를 만들어 sticky·앵커를 깬다.
+   덱 양옆 카드는 설계상 구역 밖으로 비져 나가므로, 자르지 않으면 좁은 폭·1000px 대에서
+   문서 전체가 가로로 밀린다. */
+#youtube{padding:48px 0; --ytd-w:291px; overflow-x:clip;
   /* ★ --ytd-fanw = 카드 **2장**일 때 부채꼴의 총 폭(카드 폭의 배수).
        = 가운데 카드 반폭 0.50 + ±1 배수 + ±1 반폭 0.45.   0.50 + 0.71 + 0.45 = 1.66.
      칸 폭을 잡는 세 곳(레일 폭 · smax 상한 · 좁은 폭의 카드 상한)이 **전부 이 값에서**

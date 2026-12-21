@@ -6,6 +6,8 @@
 <title>언리얼 맵 3종 · 레벨 디자인 제작 기록 — 배현</title>
 <meta name="description" content="언리얼 엔진 5로 직접 세운 맵 3종의 제작 기록. 평면에서 동선을 정하고 블록아웃으로 확인한 뒤 오브젝트를 놓는 순서를, 모작·공간 번역·성채형 RPG 맵 세 번에 걸쳐 반복한 레벨 디자인 포트폴리오.">
 <link rel="canonical" href="https://00ny.github.io/projects/unreal-level.html">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="theme-color" content="#0E0F13">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="배현 · 게임기획 포트폴리오">
 <meta property="og:locale" content="ko_KR">
@@ -13,11 +15,13 @@
 <meta property="og:title" content="레벨 디자인 제작 · 언리얼 맵 3종 — 배현">
 <meta property="og:description" content="언리얼 엔진 5로 직접 세운 맵 3종 — 유명 FPS 맵 모작, 현실 공간의 FPS 번역, 성채형 RPG 맵. 평면 → 블록아웃 → 배치의 작업 순서를 세 번 반복한 레벨 디자인 제작 기록.">
 <meta property="og:image" content="https://00ny.github.io/assets/img/unreal-level/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="712">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261030b">
+<link rel="stylesheet" href="../assets/style.css?v=20261222">
 <!-- 웹폰트 2종은 렌더를 막지 않는다(media=print → onload 에서 all). -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" media="print" onload="this.media='all'" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
@@ -79,7 +83,7 @@ section[id]{scroll-margin-top:64px}
 .lab.next::before{background:var(--patch)}
 
 .nav{position:sticky; top:0; z-index:40; background:rgba(14,15,19,.85);
-  backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
 .nav .brand{font-family:var(--font-mono); font-size:13px; letter-spacing:.1em; font-weight:600}
 .nav .brand b{color:var(--accent)}
@@ -697,9 +701,9 @@ footer .links{display:flex; flex-direction:column; gap:6px; text-align:right}
   lb.addEventListener('touchend',function(e){ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>44){ dx<0?next():prev(); } },{passive:true});
 })();
 </script>
-<script src="../assets/shellnav.js?v=20261030b" defer></script>
-<script src="../assets/smooth-scroll.js?v=20261030b" defer></script>
-<script src="../assets/analytics.js?v=20261030b" defer></script>
-<script src="../assets/guard.js?v=20261030b" defer></script>
+<script src="../assets/shellnav.js?v=20261222" defer></script>
+<script src="../assets/smooth-scroll.js?v=20261222" defer></script>
+<script src="../assets/analytics.js?v=20261222" defer></script>
+<script src="../assets/guard.js?v=20261222" defer></script>
 </body>
 </html>

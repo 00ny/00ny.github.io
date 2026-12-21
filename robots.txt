@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://00ny.github.io/sitemap.xml

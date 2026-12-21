@@ -12,10 +12,21 @@
 <meta property="og:url" content="https://00ny.github.io/">
 <meta property="og:title" content="배현 · 게임기획 포트폴리오">
 <meta property="og:description" content="신입 게임 기획자 배현의 포트폴리오. 제작 프로젝트 2편(원쁠원·여우숲), 역기획서 3편(호라이즌 제로 던·엔드필드·레전드 오브 이미르), 신규 캐릭터 제안서 2편(헤스티·니달리), 언리얼 레벨 제작 3종.">
-<meta property="og:image" content="https://00ny.github.io/assets/img/profile/bae.jpg">
+<!-- ★ twitter:card=summary_large_image 는 1.91:1 을 전제한다 — og:image 는 1200×630 만 쓰고
+     width/height 는 실제 파일 픽셀과 반드시 일치시킬 것(어긋나면 일부 크롤러가 잘못 자른다). -->
+<meta property="og:image" content="https://00ny.github.io/assets/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#171a21">
+<!-- ★ 비차단 로드 — CSS·JS 가 전부 인라인인 이 파일에서 이 줄만이 외부 렌더 차단 요청이었다.
+     폰트 파일은 이미 font-display:swap 이라 폴백→Pretendard 전환은 어느 쪽이든 일어난다. -->
+<link rel="stylesheet" media="print" onload="this.media='all'" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<noscript>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+</noscript>
 <style>
 /* ============================================================
    첫 화면 — 'Steam 라이브러리' 문법의 홈.
@@ -34,6 +45,7 @@
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
 :root{
+  color-scheme:dark;    /* ★ 네이티브 스크롤바·select 팝업·캐럿까지 다크로 — 지우면 라이트로 돌아간다 */
   /* ★ RULE 3 — 글씨체는 이 한 줄이 전부다. Steam UI 의 Motiva Sans 는 유료 자산이라
      반입하지 않고, 라틴 골격이 가장 가까운 Pretendard 한 종으로 간다(한글까지 한 파일).
      제목용 세리프·수치용 mono 를 다시 들이지 말 것 — 그게 "글씨체가 다 다르다"의 원인이었다. */
@@ -83,6 +95,23 @@ img{display:block; max-width:100%;
 button{font:inherit; color:inherit; background:none; border:none; cursor:pointer}
 input,textarea{font:inherit; color:inherit}
 :focus-visible{outline:2px solid var(--sblue); outline-offset:2px; border-radius:3px}
+::selection{background:rgba(102,192,244,.34); color:#fff}
+/* 본문 단락만 — 제목류는 이 파일에서 전부 white-space:nowrap + 말줄임이라 balance 가 안 먹는다 */
+.main p,.main .dsh-c,.main .gd,.main .shint{text-wrap:pretty}
+/* ── 마감 · 상태 반응 ─────────────────────────────────────
+   ★ transition 을 각 블록이 아니라 여기 모았다 — 같은 특정도라 각 블록에 transition 을
+     새로 선언하면 이 줄이 진다. 넣을 거면 여기 값을 고칠 것(.16s 가 이 파일의 지배값). */
+.ncar-b,.cl-b,.ucar-b,.vlb-x,.modal-x{transition:background-color .16s ease, border-color .16s ease, color .16s ease}
+.msend{transition:filter .16s ease, color .16s ease}
+.ncar-b:active:not(:disabled),.cl-b:active:not(:disabled),.ucar-b:active,.sc-arw:active,
+.vlb-x:active,.modal-x:active,.msend:active:not([disabled]){filter:brightness(.9)}
+/* hover 로만 드러나던 표시를 키보드 포커스에도 같은 값으로 연다 */
+.dsh:focus-visible .dsh-z,.tsn-c:focus-within .dsh-z{opacity:1; background:var(--ac); color:#0e1620}
+.eng:focus-visible img{opacity:1}
+.ytf:focus-visible .ytf-img{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .ncar-b,.cl-b,.ucar-b,.vlb-x,.modal-x,.msend{transition:none}
+}
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 /* 본문 건너뛰기 — 포커스를 받을 때만 내려온다 */
 .skip{
@@ -519,7 +548,7 @@ html:not([data-view="home"]) .nhint{display:none}
 .b{
   font-size:9.5px; font-weight:700; letter-spacing:.05em;
   border:1px solid transparent; border-radius:3px; padding:3px 7px; white-space:nowrap;
-  background:rgba(8,13,19,.66); backdrop-filter:blur(6px);
+  background:rgba(8,13,19,.66); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
 }
 .b--kind{color:var(--ac); border-color:color-mix(in srgb, var(--ac) 46%, transparent)}
 /* ★ RULE 2 — 오른쪽 배지는 **모든 카드에 반드시 하나**다. 분류별로 뜻만 다르다:
@@ -817,7 +846,7 @@ html:not([data-view="home"]) .nhint{display:none}
    ★ 세로(쇼츠)는 .vlb--v 로 갈린다. 9:16 을 16:9 폭으로 열면 화면 높이를 넘긴다. */
 .vlb{position:fixed; inset:0; z-index:150; display:none;
   align-items:center; justify-content:center; padding:clamp(16px,4vw,48px);
-  background:rgba(3,6,10,.88); backdrop-filter:blur(4px)}
+  background:rgba(3,6,10,.88); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
 .vlb.on{display:flex}
 .vlb-bx{position:relative; min-width:0;
   width:min(1100px, 100%, calc((100dvh - 176px) * 16 / 9))}
@@ -840,7 +869,7 @@ html:not([data-view="home"]) .nhint{display:none}
      width/height 를 auto 로 두고 화면이 상자를 깎아야 레터박스도 잘림도 안 생긴다. */
 .slb{position:fixed; inset:0; z-index:150; display:none;
   align-items:center; justify-content:center; padding:clamp(16px,4vw,48px);
-  background:rgba(3,6,10,.88); backdrop-filter:blur(4px)}
+  background:rgba(3,6,10,.88); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
 .slb.on{display:flex}
 .slb-bx{min-width:0; max-width:100%; max-height:100%;
   display:flex; flex-direction:column; align-items:center}
@@ -1557,7 +1586,8 @@ a.pv-l:hover{color:var(--sblue)}
 
 /* ══════════ 방명록 모달 (§3-6) ═════════════════════════ */
 .mbd{
-  position:fixed; inset:0; z-index:120; background:rgba(4,8,12,.72); backdrop-filter:blur(3px);
+  position:fixed; inset:0; z-index:120; background:rgba(4,8,12,.72);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
   opacity:0; visibility:hidden; transition:opacity .22s ease, visibility 0s .22s;
 }
 .mbd.is-open{opacity:1; visibility:visible; transition:opacity .22s ease}
@@ -2201,13 +2231,13 @@ a.pv-l:hover{color:var(--sblue)}
           <button class="sgf" type="button" aria-expanded="true" aria-label="대표 포트폴리오 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
           <a class="sgl" href="#cat-fav" data-view="cat-fav"><span class="sgt">대표 포트폴리오 (3)</span></a></div>
         <a class="sit" href="#onepluone" data-id="onepluone" data-tags="make msw live" style="--ac:var(--c-build)">
-          <span class="sic"><img src="assets/img/onepluone/thumb.jpg" alt=""></span>
+          <span class="sic"><img src="assets/img/ico/onepluone-thumb.jpg" decoding="async" alt=""></span>
           <span class="t">원쁠원</span><i class="sdot sdot--live"></i><span class="stag">제작</span></a>
         <a class="sit" href="#foxforest" data-id="foxforest" data-tags="make unity end" style="--ac:var(--c-build)">
-          <span class="sic"><img src="assets/img/foxforest/thumb.jpg" alt=""></span>
+          <span class="sic"><img src="assets/img/ico/foxforest-thumb.jpg" decoding="async" alt=""></span>
           <span class="t">여우숲</span><i class="sdot sdot--end"></i><span class="stag">제작</span></a>
         <a class="sit" href="#hzd-quest" data-id="hzd-quest" data-tags="rev figma" style="--ac:var(--c-rev)">
-          <span class="sic"><img src="assets/img/hzd-quest/01.webp" alt="" style="--iop:46%"></span>
+          <span class="sic"><img src="assets/img/ico/hzd-quest-01.jpg" decoding="async" alt="" style="--iop:46%"></span>
           <span class="t">호라이즌: 제로 던</span><i class="sdot"></i><span class="stag">퀘스트</span></a>
         <!-- ★ 즐겨찾기 구역의 끝을 잡아 두는 말뚝. 비었을 때만 보이지만 **항상 DOM 에 있어야** 한다 —
              드롭 위치 계산(맨 끝에 넣기)과 구역 판정이 이 노드를 기준으로 돈다. 지우지 말 것. -->
@@ -2217,13 +2247,13 @@ a.pv-l:hover{color:var(--sblue)}
           <button class="sgf" type="button" aria-expanded="true" aria-label="역기획서 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
           <a class="sgl" href="#cat-rev" data-view="cat-rev"><span class="sgt">역기획서 (3)</span></a></div>
         <a class="sit is-dupe" href="#hzd-quest" data-id="hzd-quest" data-tags="rev figma" style="--ac:var(--c-rev)">
-          <span class="sic"><img src="assets/img/hzd-quest/01.webp" alt="" style="--iop:46%"></span>
+          <span class="sic"><img src="assets/img/ico/hzd-quest-01.jpg" decoding="async" alt="" style="--iop:46%"></span>
           <span class="t">호라이즌: 제로 던</span><i class="sdot"></i><span class="stag">퀘스트</span></a>
         <a class="sit" href="#endfield-level" data-id="endfield-level" data-tags="rev figma" style="--ac:var(--c-rev)">
-          <span class="sic"><img src="assets/img/endfield-level/01.webp" alt="" style="--iop:44%"></span>
+          <span class="sic"><img src="assets/img/ico/endfield-level-01.jpg" decoding="async" alt="" style="--iop:44%"></span>
           <span class="t">명일방주: 엔드필드</span><i class="sdot"></i><span class="stag">레벨</span></a>
         <a class="sit" href="#ymir-system" data-id="ymir-system" data-tags="rev" style="--ac:var(--c-rev)">
-          <span class="sic"><img src="assets/img/ymir-system/cover.jpg" alt="" style="--iop:46%"></span>
+          <span class="sic"><img src="assets/img/ico/ymir-system-cover.jpg" decoding="async" alt="" style="--iop:46%"></span>
           <span class="t">레전드 오브 이미르</span><i class="sdot"></i><span class="stag">시스템</span></a>
 
         <!-- ★ 제작이 역기획서 바로 밑이다(사용자 지시). 그룹 순서를 바꿀 때 즐겨찾기가 최상단인지
@@ -2232,26 +2262,26 @@ a.pv-l:hover{color:var(--sblue)}
           <button class="sgf" type="button" aria-expanded="true" aria-label="제작 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
           <a class="sgl" href="#cat-make" data-view="cat-make"><span class="sgt">제작 (4)</span></a></div>
         <a class="sit" href="#unreal-level" data-id="unreal-level" data-tags="make ue5" style="--ac:var(--c-build)">
-          <span class="sic"><img src="assets/img/unreal-level/echo.jpg" alt="" style="--iop:52%"></span>
+          <span class="sic"><img src="assets/img/ico/unreal-level-echo.jpg" decoding="async" alt="" style="--iop:52%"></span>
           <span class="t">언리얼 맵 제작</span><i class="sdot"></i><span class="stag">제작</span></a>
         <a class="sit is-dupe" href="#foxforest" data-id="foxforest" data-tags="make unity end" style="--ac:var(--c-build)">
-          <span class="sic"><img src="assets/img/foxforest/thumb.jpg" alt=""></span>
+          <span class="sic"><img src="assets/img/ico/foxforest-thumb.jpg" decoding="async" alt=""></span>
           <span class="t">여우숲</span><i class="sdot sdot--end"></i><span class="stag">제작</span></a>
         <a class="sit" href="#crimson-balrog" data-id="crimson-balrog" data-tags="make msw live" style="--ac:var(--c-build)">
-          <span class="sic"><img src="assets/img/crimson-balrog/thumb.jpg" alt=""></span>
+          <span class="sic"><img src="assets/img/ico/crimson-balrog-thumb.jpg" decoding="async" alt=""></span>
           <span class="t">누크발</span><i class="sdot sdot--live"></i><span class="stag">제작</span></a>
         <a class="sit is-dupe" href="#onepluone" data-id="onepluone" data-tags="make msw live" style="--ac:var(--c-build)">
-          <span class="sic"><img src="assets/img/onepluone/thumb.jpg" alt=""></span>
+          <span class="sic"><img src="assets/img/ico/onepluone-thumb.jpg" decoding="async" alt=""></span>
           <span class="t">원쁠원</span><i class="sdot sdot--live"></i><span class="stag">제작</span></a>
 
         <div class="sgrp" data-grp id="sGrpProp">
           <button class="sgf" type="button" aria-expanded="true" aria-label="제안서 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
           <a class="sgl" href="#cat-prop" data-view="cat-prop"><span class="sgt">제안서 (2)</span></a></div>
         <a class="sit" href="#hesti-character" data-id="hesti-character" data-tags="prop figma" style="--ac:var(--c-prop)">
-          <span class="sic"><img src="assets/img/hesti-character/thumb.jpg" alt="" style="--iop:26%"></span>
+          <span class="sic"><img src="assets/img/ico/hesti-character-thumb.jpg" decoding="async" alt="" style="--iop:26%"></span>
           <span class="t">명일방주: 엔드필드 — 헤스티</span><i class="sdot"></i><span class="stag">캐릭터</span></a>
         <a class="sit" href="#nidalee-character" data-id="nidalee-character" data-tags="prop figma" style="--ac:var(--c-prop)">
-          <span class="sic"><img src="assets/img/nidalee-character/thumb.jpg" alt="" style="--iop:30%"></span>
+          <span class="sic"><img src="assets/img/ico/nidalee-character-thumb.jpg" decoding="async" alt="" style="--iop:30%"></span>
           <span class="t">LOL — 니달리</span><i class="sdot"></i><span class="stag">캐릭터</span></a>
 
         <!-- ★ 지시 6 — 33원정대만 후크를 남기고 나머지 셋은 게임명만 둔다(사용자가 뒤에 직접 붙인다). -->
@@ -2259,25 +2289,25 @@ a.pv-l:hover{color:var(--sblue)}
           <button class="sgf" type="button" aria-expanded="true" aria-label="리뷰 : 기획 관점에서 접기·펼치기"><span class="sgx" aria-hidden="true">&minus;</span></button>
           <a class="sgl" href="#cat-review" data-view="cat-review"><span class="sgt">리뷰 : 기획 관점에서 (7)</span></a></div>
         <a class="sit" href="#rv-fabledom" data-id="rv-fabledom" data-tags="review" style="--ac:var(--c-review)" title="페이블덤 | 조회수 6.3K, 댓글 110">
-          <span class="sic"><img src="assets/img/reviews/fabledom.jpg" alt="" style="--iop:40%"></span>
+          <span class="sic"><img src="assets/img/ico/reviews-fabledom.jpg" decoding="async" alt="" style="--iop:40%"></span>
           <span class="t">페이블덤 <span class="tsub">| 조회수 6.3K</span></span><i class="sdot"></i><span class="stag">리뷰</span></a>
         <a class="sit" href="#rv-cataclismo" data-id="rv-cataclismo" data-tags="review" style="--ac:var(--c-review)" title="카타클리스모 | 조회수 1.5K, 댓글 1.2K">
-          <span class="sic"><img src="assets/img/reviews/cataclismo.jpg" alt="" style="--iop:40%"></span>
+          <span class="sic"><img src="assets/img/ico/reviews-cataclismo.jpg" decoding="async" alt="" style="--iop:40%"></span>
           <span class="t">카타클리스모 <span class="tsub">| 조회수 1.5K, 댓글 1.2K</span></span><i class="sdot"></i><span class="stag">리뷰</span></a>
         <a class="sit" href="#rv-exp33" data-id="rv-exp33" data-tags="review" style="--ac:var(--c-review)">
-          <span class="sic"><img src="assets/img/reviews/exp33.jpg" alt="" style="--iop:34%"></span>
+          <span class="sic"><img src="assets/img/ico/reviews-exp33.jpg" decoding="async" alt="" style="--iop:34%"></span>
           <span class="t">33원정대:는 리듬게임이다.</span><i class="sdot"></i><span class="stag">리뷰</span></a>
         <a class="sit" href="#rv-detroit" data-id="rv-detroit" data-tags="review" style="--ac:var(--c-review)">
-          <span class="sic"><img src="assets/img/reviews/detroit.jpg" alt="" style="--iop:36%"></span>
+          <span class="sic"><img src="assets/img/ico/reviews-detroit.jpg" decoding="async" alt="" style="--iop:36%"></span>
           <span class="t">디트로이트</span><i class="sdot"></i><span class="stag">리뷰</span></a>
         <a class="sit" href="#rv-dididig" data-id="rv-dididig" data-tags="review" style="--ac:var(--c-review)">
-          <span class="sic"><img src="assets/img/reviews/dididig.jpg" alt="" style="--iop:40%"></span>
+          <span class="sic"><img src="assets/img/ico/reviews-dididig.jpg" decoding="async" alt="" style="--iop:40%"></span>
           <span class="t">디디딕</span><i class="sdot"></i><span class="stag">리뷰</span></a>
         <a class="sit" href="#rv-seolnyeo" data-id="rv-seolnyeo" data-tags="review" style="--ac:var(--c-review)">
-          <span class="sic"><img src="assets/img/reviews/seolnyeo.jpg" alt="" style="--iop:44%"></span>
+          <span class="sic"><img src="assets/img/ico/reviews-seolnyeo.jpg" decoding="async" alt="" style="--iop:44%"></span>
           <span class="t">봄을 부르는 설녀</span><i class="sdot"></i><span class="stag">리뷰</span></a>
         <a class="sit" href="#rv-maid" data-id="rv-maid" data-tags="review" style="--ac:var(--c-review)">
-          <span class="sic"><img src="assets/img/reviews/maid.jpg" alt="" style="--iop:40%"></span>
+          <span class="sic"><img src="assets/img/ico/reviews-maid.jpg" decoding="async" alt="" style="--iop:40%"></span>
           <span class="t">폭풍의 메이드</span><i class="sdot"></i><span class="stag">리뷰</span></a>
 
         <p class="snone" id="sNone">찾는 제목이 없습니다.</p>
@@ -4367,13 +4397,21 @@ function ytId(v){
   var GRID = {portfolio:'ytPort', ingame:'ytGame'};
   /* 채널 총량 — YT_VIDEOS 는 골라 실은 목록이라 배열 길이로는 못 센다(2026-08-28 실측) */
   var YT_LIB = {total:156, long:46, shorts:63, live:47};
+  /* ★ assets/img/yt/ 에 실제로 있는 사본 목록이다 — 파일을 넣거나 빼면 여기도 고쳐야 한다.
+     없는 코드를 로컬 경로로 가리키면 매 방문 404 가 나고 그제서야 CDN 으로 물러난다. */
+  var YT_LOCAL = {AnK7JKS4kOo:1, CrrPiAUJFuY:1, EQrjefizxbA:1, OXLhJAlYUMI:1, PlSGs_secRE:1,
+                  SCmn1cSJTOE:1, SvY9PODsxqw:1, eAHsExNZWng:1, 'nCI9-efJkRY':1, wBBHjFwxMkk:1};
 
   function facade(v, id, extra){
+    var vert = v.kind === 'short';
+    var local = YT_LOCAL[id] === 1;
+    var poster = local ? 'assets/img/yt/' + esc(id) + '.jpg'
+      : 'https://i.ytimg.com/vi/' + esc(id) + (vert ? '/oardefault.jpg' : '/maxresdefault.jpg');
     return '<div class="ytb-frame"><button class="ytf" type="button" data-yt="' + esc(id) + '"' +
       (v.start > 0 ? ' data-start="' + (+v.start) + '"' : '') +
       ' data-title="' + esc(v.title) + '" aria-label="영상 재생: ' + esc(v.title) + '">' +
-      '<img class="ytf-img" data-src="assets/img/yt/' + esc(id) + '.jpg"' +
-      (v.kind === 'short' ? ' data-vert="1"' : '') + ' alt="" loading="lazy" decoding="async">' +
+      '<img class="ytf-img" data-src="' + poster + '"' + (local ? '' : ' data-fb="1"') +
+      (vert ? ' data-vert="1"' : '') + ' alt="" loading="lazy" decoding="async">' +
       '<span class="ytf-play" aria-hidden="true"></span></button>' + (extra || '') + '</div>';
   }
   /* 러닝타임은 여기 없다 — 썸네일 위 .yc-dur 배지가 받는다 */
@@ -6142,7 +6180,7 @@ burger.addEventListener('click', function(e){
 <!-- 공용 자산 — 방문 집계(GoatCounter·Clarity) + 최근 업데이트 · 이미지 우클릭 보호.
      smooth-scroll.js·shellnav.js·shotlb.js·docviewer.js 는 일부러 안 붙인다
      (이 화면은 자체 SPA 전환을 갖고, 나머지는 프로젝트 페이지 전용 부품이다). -->
-<script src="assets/analytics.js?v=20261030b" defer></script>
-<script src="assets/guard.js?v=20261030b" defer></script>
+<script src="assets/analytics.js?v=20261222" defer></script>
+<script src="assets/guard.js?v=20261222" defer></script>
 </body>
 </html>

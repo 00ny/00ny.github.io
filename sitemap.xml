@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 각 페이지의 <link rel="canonical"> 과 글자 단위로 같은 URL 만 넣는다.
+     sections.html(noindex)·crimson-balrog-deck.html(어디서도 링크되지 않음)은 제외.
+     프로젝트를 추가·가리기 하면 이 파일은 자동으로 갱신되지 않는다. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://00ny.github.io/</loc></url>
+  <url><loc>https://00ny.github.io/projects/onepluone.html</loc></url>
+  <url><loc>https://00ny.github.io/projects/foxforest.html</loc></url>
+  <url><loc>https://00ny.github.io/projects/crimson-balrog.html</loc></url>
+  <url><loc>https://00ny.github.io/projects/unreal-level.html</loc></url>
+  <url><loc>https://00ny.github.io/projects/endfield-level.html</loc></url>
+  <url><loc>https://00ny.github.io/projects/hzd-quest.html</loc></url>
+  <url><loc>https://00ny.github.io/projects/ymir-system.html</loc></url>
+  <url><loc>https://00ny.github.io/projects/hesti-character.html</loc></url>
+  <url><loc>https://00ny.github.io/projects/nidalee-character.html</loc></url>
+</urlset>

@@ -399,14 +399,15 @@ html:not([data-view="home"]) .nhint{display:none}
 .ncar-b{
   position:absolute; top:50%; transform:translateY(-50%); z-index:6;
   display:none; align-items:center; justify-content:center;
-  width:28px; height:52px; padding:0 0 2px; border-radius:4px; cursor:pointer;
-  border:1px solid var(--sline-2); background:rgba(8,13,20,.9); color:#fff; font-size:18px; line-height:1;
+  width:44px; height:52px; padding:0 0 2px; border-radius:4px; cursor:pointer;
+  border:none; background:rgba(8,13,20,.9); color:#fff; font-size:18px; line-height:1;
 }
 .ncar.is-more .ncar-b{display:flex}
 .ncar-b:hover:not(:disabled){background:var(--sblue); border-color:var(--sblue); color:#0e1620}
 .ncar-b:disabled{opacity:.28; cursor:default}
-.ncar-bp{left:-6px}
-.ncar-bn{right:-6px}
+/* ★ 화살표는 걸친 카드 위에 **스크림**으로 얹는다 — 불투명 박스면 글자가 통째로 끊겨 보인다 */
+.ncar-bp{left:-6px; background:linear-gradient(90deg,rgba(8,13,20,.96) 55%,transparent)}
+.ncar-bn{right:-6px; background:linear-gradient(270deg,rgba(8,13,20,.96) 55%,transparent)}
 .ncard{
   display:flex; gap:12px; padding:11px; border-radius:4px; background:rgba(0,0,0,.22);
   border:1px solid var(--sline); user-select:none;
@@ -473,7 +474,8 @@ html:not([data-view="home"]) .nhint{display:none}
   transition:transform .34s cubic-bezier(.2,.8,.2,1), filter .34s ease, opacity .34s ease,
              border-color .34s ease, box-shadow .34s ease;
 }
-.gc-fr{position:absolute; inset:0; border-radius:8px; overflow:hidden}
+/* ★ 3px = 카드 외곽 4px − 테두리 1px. 안쪽이 더 둥글면 네 귀퉁이에 판색 초승달이 남는다 */
+.gc-fr{position:absolute; inset:0; border-radius:3px; overflow:hidden}
 .gc-im{
   position:absolute; inset:0; width:100%; height:100%;
   object-fit:cover; object-position:center var(--op,32%);
@@ -481,7 +483,7 @@ html:not([data-view="home"]) .nhint{display:none}
   filter:saturate(.84) brightness(.8);
 }
 .gc-sc{
-  position:absolute; inset:0; pointer-events:none; border-radius:8px; transition:opacity .34s ease;
+  position:absolute; inset:0; pointer-events:none; border-radius:3px; transition:opacity .34s ease;
   background:linear-gradient(to top, rgba(8,13,19,.95) 0%, rgba(8,13,19,.8) 26%, rgba(8,13,19,.3) 52%, rgba(8,13,19,.06) 74%, transparent 100%);
 }
 .gc-fr::after{                                   /* 선택 순간의 빛 훑기 */
@@ -621,6 +623,9 @@ html:not([data-view="home"]) .nhint{display:none}
   text-shadow:0 1px 8px rgba(0,0,0,.9);
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
 }
+/* ★ 오른쪽 이웃만 글자 첫머리가 중앙 카드에 덮인다(텍스트가 좌측 정렬이라 좌우가 비대칭).
+   겹침 폭은 --crw 에 비례하므로(실측 기울기 .16) 고정 px 을 쓰면 넓은 화면에서 다시 덮인다. */
+.sc-card[data-pos="1"] .sc-name{padding-left:calc(var(--crw) * .16 + 4px)}
 .sc-card[data-pos="0"] .sc-nt{font-size:15.5px}
 .sc-card:not([data-pos="0"]) .sc-np{display:none}
 .vbadge{position:absolute; top:8px; left:8px; z-index:2; padding:3px 7px; border-radius:4px; pointer-events:none;
@@ -635,10 +640,16 @@ html:not([data-view="home"]) .nhint{display:none}
 
 /* 구획 접기 — grid-template-rows 1fr↔0fr 이 높이를 모르고도 부드럽게 접는다.
    ★ 자식의 min-height:0 + overflow:hidden 이 없으면 0fr 이 먹히지 않는다. */
-.rowtg{display:inline-flex; align-items:center; gap:9px; padding:0; font:inherit; color:inherit}
-.rowtg .car{font-size:9px; color:var(--sfaint); transition:transform .2s ease}
+.rowtg{position:relative; display:inline-flex; align-items:center; gap:9px; padding:0; font:inherit; color:inherit}
+.rowtg .car{--cy:0px; font-size:9px; color:var(--sfaint);
+  transform:translateY(var(--cy)); transition:transform .2s ease}
 .rowtg:hover{color:var(--sblue)}
-.rowtg[aria-expanded="false"] .car{transform:rotate(-90deg)}
+.rowtg[aria-expanded="false"] .car{transform:translateY(var(--cy)) rotate(-90deg)}
+/* ★ 캐럿을 좌측축 밖에 띄워야 이 h2 의 제목 글자도 346 에서 시작한다. 단 .view 의 좌여백이
+   26px 인 폭에서만 — 14px 인 좁은 폭(≤900)에서는 -18px 이 #main 바깥으로 잘린다. */
+@media(min-width:901px){
+  .rowtg .car{--cy:-50%; position:absolute; left:-18px; top:50%}
+}
 .foldw{display:grid; grid-template-rows:1fr; transition:grid-template-rows .32s cubic-bezier(.4,0,.2,1), opacity .22s ease}
 .foldw>*{min-height:0; overflow:hidden}
 .foldw.is-fold{grid-template-rows:0fr; opacity:0}
@@ -1116,7 +1127,12 @@ html:not([data-view="home"]) .nhint{display:none}
   #vSiteAnalysis .rvw{grid-template-columns:42% minmax(0,1fr); grid-template-rows:minmax(0,1fr)}
   /* height:0 + min-height:100% — img 의 height 속성이 행 높이를 밀어 올리지 않게 */
   #vSiteAnalysis .rvw-thumb{height:0; min-height:100%}
-  #vSiteAnalysis .rvw-body{align-self:center}
+  /* ★ start 필수 — center 면 설명 줄수(2줄/3줄)만큼 본문이 떠서 같은 줄 제목 top 이 어긋난다 */
+  #vSiteAnalysis .rvw-body{align-self:start}
+  /* HOT 배지는 썸네일 위로 — 본문 흐름에 두면 그 카드만 제목이 26px 내려간다 */
+  #vSiteAnalysis .rvw{position:relative}
+  #vSiteAnalysis .rvw-hot{position:absolute; top:8px; left:8px; z-index:2; margin:0;
+    padding:3px 8px; border-radius:3px; background:rgba(8,13,20,.84)}
 }
 @media(min-width:1500px) and (min-height:640px){
   #vSiteAnalysis .rvw-body{padding:16px 22px}
@@ -1129,6 +1145,9 @@ html:not([data-view="home"]) .nhint{display:none}
 .prow{display:flex; align-items:baseline; gap:10px; padding:9px 6px; margin:0 -6px; border-radius:3px;
   border-top:1px solid var(--sline); min-width:0}
 .plist>.prow:first-child{border-top:none}
+/* ★ 판독 폭 상한 — 행이 1500px 까지 늘어나면 제목과 기록이 양 끝으로 갈려 한 줄로 안 읽힌다.
+   900px 은 1280px 에서의 행 폭(873px)보다 커서 그 폭의 레이아웃은 건드리지 않는다. */
+#vSitePlay .plist{max-width:900px}
 .prow:hover{background:rgba(255,255,255,.035)}
 .prow .pn{min-width:0; font-size:13.5px; font-weight:600; color:#fff;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -1164,35 +1183,38 @@ html:not([data-view="home"]) .nhint{display:none}
 .dcv{
   flex:0 0 auto; width:var(--cvw); min-width:0; display:block; text-decoration:none;
   padding:9px 9px 0;
-  --g:0; --b:1; --o:1; --sc:1; --brk:1; --bx:0px;
+  --g:0; --b:1; --o:1; --mo:1; --sc:1; --brk:1; --bx:0px;
   --s3:12px; --r3:2.2deg; --s2:6px; --r2:1.1deg;
   --pop:70%; --ring:50%; --halo:20%;
-  filter:grayscale(var(--g)) brightness(var(--b)); opacity:var(--o); transform:scale(var(--sc));
-  transition:filter .4s ease, opacity .4s ease, transform .42s cubic-bezier(.2,.8,.2,1);
+  transform:scale(var(--sc));
+  transition:transform .42s cubic-bezier(.2,.8,.2,1);
 }
 /* 물러난 표지 — 문서가 2편인 편에서만 생긴다. 여기서는 hover 가 곧 선택이라 첫 장이 기본값이다. */
 .dcov-l--2 .dcv:not(:first-child),
 .dcov-l--2:has(.dcv:hover) .dcv,
 .dcov-l--2:has(.dcv:focus-visible) .dcv{
-  --g:1; --b:.72; --o:.46; --sc:.95; --brk:0; --bx:6px;
+  --g:1; --b:.72; --o:.46; --mo:.9; --sc:.95; --brk:0; --bx:6px;
   --s3:8px; --r3:1.4deg; --s2:4px; --r2:.7deg;
   --pop:0%; --ring:0%; --halo:0%;
 }
 .dcov-l--2:has(.dcv:hover) .dcv:hover,
 .dcov-l--2:has(.dcv:focus-visible) .dcv:focus-visible{
-  --g:0; --b:1; --o:1; --sc:1; --brk:1; --bx:0px;
+  --g:0; --b:1; --o:1; --mo:1; --sc:1; --brk:1; --bx:0px;
   --s3:12px; --r3:2.2deg; --s2:6px; --r2:1.1deg;
   --pop:70%; --ring:50%; --halo:20%;
 }
 /* 손가락 입력에는 hover 가 없다 — 물러난 장이 '못 누르는 것'처럼 보이면 안 된다 */
 @media (hover:none){
   .dcov-l--2 .dcv:not(:first-child){
-    --g:0; --b:1; --o:1; --sc:1; --brk:1; --bx:0px;
+    --g:0; --b:1; --o:1; --mo:1; --sc:1; --brk:1; --bx:0px;
     --s3:12px; --r3:2.2deg; --s2:6px; --r2:1.1deg;
     --pop:70%; --ring:50%; --halo:20%;
   }
 }
-.dcv-st{display:block; position:relative}
+/* ★ 흑백·감광은 .dcv 가 아니라 표지 묶음에만 건다 — 카드에 걸면 캡션까지 죽어 1.65:1 이 된다 */
+.dcv-st{display:block; position:relative;
+  filter:grayscale(var(--g)) brightness(var(--b)); opacity:var(--o);
+  transition:filter .4s ease, opacity .4s ease}
 .dcv-sh{position:absolute; inset:0; border-radius:8px; background:#1b2838; border:1px solid var(--sline-2);
   transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .dcv-sh--3{transform:translate(var(--s3),var(--s3)) rotate(var(--r3))}
@@ -1220,7 +1242,7 @@ html:not([data-view="home"]) .nhint{display:none}
   transform:translate(var(--bx),var(--bx))}
 .dcv-fm::after{bottom:0; right:0; border-left:none; border-top:none; border-radius:0 0 4px 0;
   transform:translate(calc(0px - var(--bx)),calc(0px - var(--bx)))}
-.dcv-mt{display:block; margin-top:10px}
+.dcv-mt{display:block; margin-top:10px; opacity:var(--mo,1); transition:opacity .4s ease}
 .dcv-k{display:inline-block; font-size:10px; font-weight:700; letter-spacing:.13em; color:var(--ac);
   border:1px solid color-mix(in srgb,var(--ac) 45%,transparent); border-radius:4px; padding:2px 7px}
 .dcv-t,.dvid-t,.dtsn-t{display:block; margin-top:6px; font-size:15px; font-weight:600; color:#fff; line-height:1.38}
@@ -1303,7 +1325,8 @@ html:not([data-view="home"]) .nhint{display:none}
   color:var(--ac); margin-left:7px; vertical-align:2px}
 .tsn-n:hover{color:var(--sblue)}
 .tsn-r{margin:7px 0 0; font-size:11.5px; line-height:1.45}
-.tsn-d{margin:5px 0 0; font-size:12px; line-height:1.62; color:var(--sdim)}
+/* balance — 2줄 이하 설명이라 마지막 줄에 1~2글자만 남는 고아를 막는다(미지원 엔진은 현행 그대로) */
+.tsn-d{margin:5px 0 0; font-size:12px; line-height:1.62; color:var(--sdim); text-wrap:balance}
 .tsn-f{margin:16px 0 0; font-size:12.5px; line-height:1.72; color:var(--sdim)}
 .tsn-f a{color:var(--sblue)}
 .tsn-f a:hover{text-decoration:underline; text-underline-offset:3px}
@@ -3550,7 +3573,7 @@ a.pv-l:hover{color:var(--sblue)}
              화면에 없는 넷이 동시에 네트워크를 문다. -->
       <div class="view dv emb" id="vReview" style="--ac:var(--c-review)">
         <div class="dhero">
-          <img id="rvImg" src="" alt="">
+          <img id="rvImg" alt="">
           <div class="cap">
             <p id="rvKick"></p>
             <h1 id="rvTitle"></h1>

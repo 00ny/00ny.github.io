@@ -91,20 +91,47 @@
      ⚠️ 반드시 **Clarity·GoatCounter 스크립트를 붙이기 전에** 고쳐야 한다. 둘 다
        실릴 때의 주소를 읽기 때문이다. 이 블록을 아래로 옮기지 말 것. */
   var CAMP_KEY = "gc-campaign";
+  /* ★ 저장소는 localStorage 가 본체, sessionStorage 는 폴백이다. 탭을 닫아도·새 탭에서도
+     같은 꼬리표로 이어지게 하려면 탭 수명을 넘겨 기억해야 한다. IP 로 같은 사람을 묶는
+     길은 없다(GoatCounter 가 방문자 식별 정보를 저장하지 않는다) — 저장소가 유일한 수단.
+     24시간이 지나면 잊는다. 그 뒤의 방문은 새 방문으로 센다. */
+  var CAMP_TTL = 864e5;
   var campHere = /[?&](?:campaign|utm_campaign)=/.test(location.search);
   var camp = "";
+
+  var campSave = function (v) {
+    try { localStorage.setItem(CAMP_KEY, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {}
+    try { sessionStorage.setItem(CAMP_KEY, v); } catch (e) {}
+  };
+  var campLoad = function () {
+    try {
+      var raw = localStorage.getItem(CAMP_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.v && (Date.now() - o.t) < CAMP_TTL) return o.v;
+        localStorage.removeItem(CAMP_KEY);
+      }
+    } catch (e) {}
+    try { return sessionStorage.getItem(CAMP_KEY) || ""; } catch (e) {}
+    return "";
+  };
+
   try {
     var m = /[?&](?:campaign|utm_campaign)=([^&#]*)/.exec(location.search);
-    if (m && m[1]) { camp = decodeURIComponent(m[1]); sessionStorage.setItem(CAMP_KEY, camp); }
-    else { camp = sessionStorage.getItem(CAMP_KEY) || ""; }
+    if (m && m[1]) { camp = decodeURIComponent(m[1]); campSave(camp); }
+    else { camp = campLoad(); }
   } catch (e) { /* 시크릿 모드 등에서 막히면 이어 붙이기만 포기한다 */ }
 
-  if (TRACK && camp && !campHere) {
-    // 원래 쿼리 뒤에 이어 붙인다. `location.search` 가 `?` 한 글자만일 때도 있어
-    // 물음표를 떼고 다시 조립한다(안 그러면 `?&utm_campaign=` 이 된다).
+  // 원래 쿼리 뒤에 이어 붙인다. `location.search` 가 `?` 한 글자만일 때도 있어
+  // 물음표를 떼고 다시 조립한다(안 그러면 `?&utm_campaign=` 이 된다).
+  var taggedPath = function () {
     var q = location.search.replace(/^\?/, "");
-    var tagged = location.pathname + "?" + (q ? q + "&" : "") +
+    return location.pathname + "?" + (q ? q + "&" : "") +
       "utm_campaign=" + encodeURIComponent(camp);
+  };
+
+  if (TRACK && camp && !campHere) {
+    var tagged = taggedPath();
     // ① 실제 주소를 고친다 → Clarity 가 자기 눈으로 꼬리표를 본다.
     //    해시(`#unreal`)는 맨 뒤에 그대로 둔다 — 떼면 '이 대목 링크 복사'가 깨진다.
     //    history.state 도 넘겨 남의 상태를 지우지 않는다.
@@ -220,6 +247,16 @@
           for (var j = 0; j < recs[i].addedNodes.length; j++) tagIn(recs[i].addedNodes[j]);
       }).observe(document.documentElement, { childList: true, subtree: true });
     }
+  }
+
+  /* ── 1-d) 보험 — 다른 스크립트가 주소에서 꼬리표를 지웠으면 한 번 되돌린다 ────────
+     쿼리를 통째로 다시 쓰는 코드(과거 docviewer.js 의 `?doc=` 청소)가 이 파일보다
+     먼저 실행되면 꼬리표가 소리 없이 사라진다. 그런 코드가 다시 생겨도 주소는 산다. */
+  if (TRACK && camp) {
+    window.addEventListener("load", function () {
+      if (/[?&](?:campaign|utm_campaign)=/.test(location.search)) return;
+      try { history.replaceState(history.state, "", taggedPath() + location.hash); } catch (e) {}
+    });
   }
 
   // 2) 본페이지 사이 띠 채우기 (해당 요소가 있는 페이지에서만)

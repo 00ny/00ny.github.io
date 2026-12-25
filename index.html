@@ -5376,7 +5376,8 @@ function bridge(name){
   if(!name || known(name)) return name;
   if(LEGACY_VIEW[name]) return LEGACY_VIEW[name];
   if(LEGACY_PAGE.indexOf(name) > -1){
-    try{ location.replace('sections.html#' + name); }catch(e){}
+    /* 쿼리를 함께 넘긴다 — 떼면 `?campaign=` 꼬리표가 여기서 끊긴다 */
+    try{ location.replace('sections.html' + location.search + '#' + name); }catch(e){}
   }
   return name;
 }
@@ -6210,7 +6211,7 @@ document.addEventListener('click', function(e){
 <!-- 공용 자산 — 방문 집계(GoatCounter·Clarity) + 최근 업데이트 · 이미지 우클릭 보호.
      smooth-scroll.js·shellnav.js·shotlb.js·docviewer.js 는 일부러 안 붙인다
      (이 화면은 자체 SPA 전환을 갖고, 나머지는 프로젝트 페이지 전용 부품이다). -->
-<script src="assets/analytics.js?v=20261222" defer></script>
-<script src="assets/guard.js?v=20261222" defer></script>
+<script src="assets/analytics.js?v=20261226" defer></script>
+<script src="assets/guard.js?v=20261226" defer></script>
 </body>
 </html>

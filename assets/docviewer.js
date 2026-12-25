@@ -565,7 +565,15 @@
     });
     select(at0, false);
     landOnSel = true;
-    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    /* ★ `doc` 만 떼고 나머지 쿼리는 남긴다 — 통째로 지우면 analytics.js 가 읽기도 전에
+       `utm_campaign` 꼬리표가 사라진다(이 파일이 analytics.js 보다 먼저 실행된다). */
+    try {
+      var keep = location.search.replace(/^\?/, '').split('&').filter(function (p) {
+        return p && !/^doc(=|$)/.test(p);
+      }).join('&');
+      history.replaceState(null, '',
+        location.pathname + (keep ? '?' + keep : '') + location.hash);
+    } catch (e) {}
     open(at0);
   }
 })();
